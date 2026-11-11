@@ -1,18 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Doto, Silkscreen } from "next/font/google";
+import { Inter_Tight, Syne } from "next/font/google";
 import { description, name } from "@/lib/content";
 import "./globals.css";
 
-const doto = Doto({
-  variable: "--font-doto",
+const interTight = Inter_Tight({
+  variable: "--font-text",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600"],
 });
 
-const silkscreen = Silkscreen({
-  variable: "--font-silkscreen",
+const syne = Syne({
+  variable: "--font-syne",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["500", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -49,16 +49,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "dark",
-  themeColor: "#050505",
+  themeColor: "#0c0b0a",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${doto.variable} ${silkscreen.variable} h-full antialiased`}
-    >
-      <body className="min-h-full bg-bg font-sans text-fg">{children}</body>
+    <html lang="en" className={`${interTight.variable} ${syne.variable} h-full antialiased`}>
+      <body className="min-h-full bg-bg font-sans text-fg">
+        <noscript>
+          <style>{`.preloader{display:none}`}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

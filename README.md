@@ -1,8 +1,8 @@
 # Udit Awasthi
 
-Personal portfolio: a single dark page with a hero, selected work, about, and contact. Built with Next.js (App Router), TypeScript, and Tailwind CSS. Display type is Silkscreen and body type is Doto, both from Google Fonts.
+Personal portfolio for Udit Awasthi. A dark editorial page with a glass sculpture, a horizontal project strip, and a contact finale. Built with Next.js (App Router), TypeScript, Tailwind CSS, and Three.js.
 
-There is no theme toggle and no required environment variables. A WebGL dot field loads after first paint and pauses when it leaves the screen. `prefers-reduced-motion` keeps the static layout and skips smooth scroll, the custom cursor, and the 3D scene.
+Display type is Syne and body type is Inter Tight, both from Google Fonts. The WebGL scene is loaded after first paint. `prefers-reduced-motion` skips the sculpture, smooth scroll, preloader, and custom cursor. No environment variables are required.
 
 ## Prerequisites
 

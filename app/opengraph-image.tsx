@@ -17,23 +17,16 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#050505",
-          color: "#f2f2f2",
+          background: "#0c0b0a",
+          color: "#f3ecdf",
           padding: "72px",
         }}
       >
-        <div style={{ fontSize: 28, letterSpacing: 4, color: "#cde7e9" }}>
+        <div style={{ fontSize: 24, letterSpacing: 4, color: "#ff3b1f" }}>
           PSIT KANPUR · 2029
         </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 84, lineHeight: 1, letterSpacing: -1 }}>
-            Udit Awasthi
-          </div>
-          <div style={{ fontSize: 32, marginTop: 28, color: "#b9b9b9" }}>
-            CSE student, class of 2029
-          </div>
-        </div>
-        <div style={{ fontSize: 30, maxWidth: 860 }}>
+        <div style={{ fontSize: 92, lineHeight: 0.9, letterSpacing: -3 }}>UDIT AWASTHI</div>
+        <div style={{ fontSize: 32, maxWidth: 760, color: "#b7b0a4" }}>
           Building full-stack, real-time and AI agent systems.
         </div>
       </div>
