@@ -1,8 +1,8 @@
 # Udit Awasthi
 
-Personal portfolio: a single static page with projects, skills, education, and contact links. Built with Next.js (App Router), TypeScript, and Tailwind CSS.
+Personal portfolio: a single dark page with a hero, selected work, about, and contact. Built with Next.js (App Router), TypeScript, and Tailwind CSS. Display type is Silkscreen and body type is Doto, both from Google Fonts.
 
-Light and dark colors follow the system preference. There is no theme toggle and no required environment variables.
+There is no theme toggle and no required environment variables. Motion follows `prefers-reduced-motion`.
 
 ## Prerequisites
 
