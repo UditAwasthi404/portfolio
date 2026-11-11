@@ -1,16 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Udit Awasthi">
-  <rect width="32" height="32" rx="7" fill="#1a1814"/>
+  <rect width="32" height="32" fill="#050505"/>
   <path
-    d="M10 8.5v9.1a6 6 0 0 0 12 0V8.5"
-    fill="none"
-    stroke="#f6f3ec"
-    stroke-width="2.4"
-    stroke-linecap="round"
+    d="M9 7h3v10.2c0 2.4 1.6 4 4 4s4-1.6 4-4V7h3v10.4c0 4.2-2.9 7.1-7 7.1s-7-2.9-7-7.1V7z"
+    fill="#cde7e9"
   />
-  <style>
-    @media (prefers-color-scheme: dark) {
-      rect { fill: #f4f0e6; }
-      path { stroke: #12110f; }
-    }
-  </style>
 </svg>

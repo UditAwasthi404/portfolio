@@ -94,6 +94,8 @@ export const otherProjects: readonly Project[] = [
   },
 ];
 
+export const allProjects: readonly Project[] = [...projects, ...otherProjects];
+
 export const skillGroups: readonly SkillGroup[] = [
   {
     name: "Languages",
@@ -204,9 +206,8 @@ export const contactLinks: readonly ContactLink[] = [
   },
 ];
 
-export const navItems = [
-  { href: "#projects", label: "Projects" },
-  { href: "#skills", label: "Skills" },
-  { href: "#education", label: "Education" },
+export const menuItems = [
+  { href: "#work", label: "Work" },
+  { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ] as const;

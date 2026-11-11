@@ -1,206 +1,217 @@
+import type { ReactNode } from "react";
+import { HeroScene } from "@/components/hero-scene";
+import { SiteHeader } from "@/components/site-header";
 import {
+  allProjects,
   contactLinks,
   education,
   name,
-  navItems,
-  otherProjects,
-  projects,
   role,
   skillGroups,
   summary,
   type Project,
 } from "@/lib/content";
 
-function Tags({ label, tags }: { label: string; tags: readonly string[] }) {
-  return (
-    <ul aria-label={label} className="flex flex-wrap gap-2">
-      {tags.map((tag) => (
-        <li
-          key={tag}
-          className="rounded-full bg-tag px-2.5 py-1 text-sm text-fg"
-        >
-          {tag}
-        </li>
-      ))}
-    </ul>
-  );
-}
+const total = String(allProjects.length).padStart(2, "0");
 
-function RepoLink({ href, label }: { href: string; label: string }) {
+function ExternalLink({
+  href,
+  children,
+  className,
+}: {
+  href: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  const external = href.startsWith("http");
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-block max-w-full font-mono text-sm underline decoration-line underline-offset-4 [overflow-wrap:anywhere] hover:decoration-fg"
+      className={className}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
-      {label}
-      <span className="sr-only"> (opens in a new tab)</span>
+      {children}
+      {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
     </a>
   );
 }
 
-function ProjectEntry({
-  project,
-  heading: Heading,
-  compact = false,
-}: {
-  project: Project;
-  heading: "h3" | "h4";
-  compact?: boolean;
-}) {
+function WorkItem({ project, index }: { project: Project; index: number }) {
+  const number = String(index + 1).padStart(2, "0");
   return (
-    <article className={compact ? "border-t border-line py-6" : "border-t border-line py-8"}>
-      <Heading
-        className={
-          compact
-            ? "font-serif text-2xl leading-tight tracking-tight"
-            : "font-serif text-3xl leading-tight tracking-tight"
-        }
-      >
-        {project.name}
-      </Heading>
-      <p className="mt-1 text-sm text-muted">{project.subtitle}</p>
-      <p className="mt-4 max-w-2xl text-base leading-7">{project.description}</p>
-      <div className="mt-5">
-        <Tags label={`${project.name} technologies`} tags={project.tags} />
-      </div>
-      {project.href && project.repoLabel ? (
-        <p className="mt-4">
-          <RepoLink href={project.href} label={project.repoLabel} />
+    <li>
+      <article className="work-item border-t border-line py-14 md:py-20">
+        <div className="flex items-baseline justify-between text-[0.72rem] uppercase tracking-[0.16em] text-dim">
+          <span>Project</span>
+          <span>
+            <span className="text-fg">{number}</span>
+            {" / "}
+            {total}
+          </span>
+        </div>
+        <h3 className="mt-5">
+          {project.href ? (
+            <ExternalLink href={project.href} className="work-name pixel text-3xl md:text-5xl">
+              {project.name}
+            </ExternalLink>
+          ) : (
+            <span className="work-name pixel text-3xl md:text-5xl">{project.name}</span>
+          )}
+        </h3>
+        <p className="mt-4 max-w-xl text-sm uppercase tracking-[0.08em] text-ice">
+          {project.subtitle}
         </p>
-      ) : null}
-    </article>
+        <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(12rem,0.7fr)] md:gap-12">
+          <div>
+            <p className="text-[0.72rem] uppercase tracking-[0.16em] text-dim">Info</p>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
+              {project.description}
+            </p>
+          </div>
+          <div>
+            <p className="text-[0.72rem] uppercase tracking-[0.16em] text-dim">Stack</p>
+            <ul className="mt-3 flex flex-col gap-1 text-sm text-fg">
+              {project.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+            {project.href && project.repoLabel ? (
+              <p className="mt-5">
+                <ExternalLink
+                  href={project.href}
+                  className="inline-flex max-w-full gap-2 text-xs uppercase tracking-[0.12em] text-muted hover:text-ice"
+                >
+                  <span aria-hidden="true">{">"}</span>
+                  <span className="min-w-0 wrap-break-word">{project.repoLabel}</span>
+                </ExternalLink>
+              </p>
+            ) : null}
+          </div>
+        </div>
+      </article>
+    </li>
   );
 }
 
 export default function Home() {
+  const profiles = contactLinks.filter((link) => link.label !== "Email");
+  const email = contactLinks.find((link) => link.label === "Email");
+
   return (
     <>
       <a className="skip-link" href="#content">
         Skip to content
       </a>
-      <div className="mx-auto w-full max-w-3xl px-6 py-16 sm:px-8 sm:py-24">
-        <header className="flex flex-col gap-12">
-          <nav aria-label="Sections">
-            <ul className="flex flex-wrap gap-x-6 gap-y-1">
-              {navItems.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="inline-flex min-h-11 items-center text-sm underline decoration-line underline-offset-4 hover:decoration-fg"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="flex flex-col gap-5">
-            <h1 className="font-serif text-[clamp(3.25rem,9vw,5.75rem)] leading-[0.92] tracking-[-0.03em]">
-              {name}
-            </h1>
-            <p className="text-base text-muted">{role}</p>
-            <p className="max-w-md font-serif text-2xl leading-snug italic sm:text-[1.75rem]">
-              {summary}
-            </p>
-          </div>
-        </header>
-
-        <main id="content" tabIndex={-1} className="outline-none">
-          <section id="projects" aria-labelledby="projects-heading" className="mt-24 sm:mt-32">
-            <h2 id="projects-heading" className="text-sm tracking-wide text-muted">
-              Projects
-            </h2>
-            <div className="mt-4">
-              {projects.map((project) => (
-                <ProjectEntry key={project.name} project={project} heading="h3" />
-              ))}
-            </div>
-
-            <h3 id="other-projects" className="mt-16 text-sm tracking-wide text-muted">
-              Other projects
-            </h3>
-            <div className="mt-4">
-              {otherProjects.map((project) => (
-                <ProjectEntry key={project.name} project={project} heading="h4" compact />
-              ))}
-            </div>
-          </section>
-
-          <section id="skills" aria-labelledby="skills-heading" className="mt-24 sm:mt-32">
-            <h2 id="skills-heading" className="text-sm tracking-wide text-muted">
-              Skills
-            </h2>
-            <dl className="mt-8 flex flex-col gap-8">
-              {skillGroups.map((group) => (
-                <div
-                  key={group.name}
-                  className="grid gap-2 border-t border-line pt-6 sm:grid-cols-[11rem_1fr] sm:gap-8"
-                >
-                  <dt className="text-sm text-muted">{group.name}</dt>
-                  <dd className="text-base leading-7">
-                    <p>{group.items.join(", ")}</p>
-                    {group.testing ? (
-                      <p className="mt-2">Testing: {group.testing.join(", ")}</p>
-                    ) : null}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
+      <SiteHeader />
+      <main id="content" tabIndex={-1} className="outline-none">
+        <HeroScene>
           <section
-            id="education"
-            aria-labelledby="education-heading"
-            className="mt-24 sm:mt-32"
+            id="top"
+            aria-labelledby="intro-heading"
+            className="relative flex min-h-[100svh] items-end overflow-hidden px-5 pt-28 pb-16 md:items-center md:px-10 md:pb-20"
           >
-            <h2 id="education-heading" className="text-sm tracking-wide text-muted">
-              Education
-            </h2>
-            <div className="mt-8 border-t border-line pt-6">
-              <h3 className="font-serif text-3xl leading-tight tracking-tight">
-                {education.school}
-              </h3>
-              <p className="mt-4 text-base leading-7">{education.degree}</p>
-              <p className="mt-2 text-base leading-7">CGPA {education.cgpa}</p>
-              <p className="mt-2 text-base leading-7">Expected {education.expected}</p>
-              <p className="mt-2 text-base text-muted">{education.status}</p>
+            <div className="dot-field pointer-events-none absolute inset-0" aria-hidden="true" />
+            <div className="relative grid w-full items-end gap-12 md:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] md:items-center md:gap-16">
+              <div className="hero-copy">
+                <h1 id="intro-heading" className="pixel text-[clamp(2.1rem,6vw,4.4rem)]">
+                  {name}
+                </h1>
+                <p className="mt-5 max-w-md text-sm uppercase tracking-[0.12em] text-muted">
+                  {role}
+                </p>
+              </div>
+              <p className="hero-copy hero-copy-delay max-w-[18rem] text-lg leading-snug uppercase md:justify-self-end md:text-right">
+                {summary}
+              </p>
             </div>
           </section>
+        </HeroScene>
 
-          <section id="contact" aria-labelledby="contact-heading" className="mt-24 sm:mt-32">
-            <h2 id="contact-heading" className="text-sm tracking-wide text-muted">
-              Contact
-            </h2>
-            <ul className="mt-6 border-t border-line">
-              {contactLinks.map((link) => (
-                <li key={link.label} className="border-b border-line">
-                  <a
-                    href={link.href}
-                    {...(link.external
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                    className="flex min-h-11 flex-col justify-center gap-1 py-3 underline-offset-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-                  >
-                    <span className="text-sm text-muted">{link.label}</span>
-                    <span className="max-w-full underline decoration-line [overflow-wrap:anywhere] hover:decoration-fg">
-                      {link.text}
-                      {link.external ? (
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      ) : null}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </main>
+        <section id="work" aria-labelledby="work-heading" className="px-5 pb-8 md:px-10">
+          <h2 id="work-heading" className="pixel text-sm tracking-[0.14em] text-muted">
+            Selected work
+          </h2>
+          <ol className="mt-8">
+            {allProjects.map((project, index) => (
+              <WorkItem key={project.name} project={project} index={index} />
+            ))}
+          </ol>
+        </section>
 
-        <footer className="mt-20 border-t border-line pt-6">
-          <p className="text-sm text-muted">{name}</p>
-        </footer>
-      </div>
+        <section
+          id="about"
+          aria-labelledby="about-heading"
+          className="px-5 py-24 text-center md:px-10 md:py-32"
+        >
+          <h2 id="about-heading" className="pixel text-[clamp(2rem,5vw,3.4rem)]">
+            About
+          </h2>
+          <div className="mx-auto mt-10 flex max-w-xl flex-col gap-5 text-base leading-relaxed text-muted">
+            <p>{role}</p>
+            <p className="text-fg">{summary}</p>
+          </div>
+
+          <div className="mx-auto mt-24 max-w-xl">
+            <h3 className="pixel text-2xl md:text-3xl">Education</h3>
+            <div className="mt-6 flex flex-col gap-2 text-sm leading-relaxed text-muted md:text-base">
+              <p className="text-fg">{education.degree}</p>
+              <p>{education.school}</p>
+              <p>CGPA {education.cgpa}</p>
+              <p>Expected {education.expected}</p>
+              <p>{education.status}</p>
+            </div>
+          </div>
+
+          <div className="mx-auto mt-24 flex max-w-xl flex-col gap-16">
+            {skillGroups.map((group) => (
+              <div key={group.name}>
+                <h3 className="pixel text-2xl md:text-3xl">{group.name}</h3>
+                <p className="mt-5 text-sm leading-relaxed text-muted md:text-base">
+                  {group.items.join(", ")}
+                </p>
+                {group.testing ? (
+                  <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
+                    Testing: {group.testing.join(", ")}
+                  </p>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section
+          id="contact"
+          aria-labelledby="contact-heading"
+          className="flex min-h-[88svh] flex-col items-center justify-center px-5 py-24 text-center md:px-10"
+        >
+          <h2 id="contact-heading" className="pixel text-[clamp(2.4rem,7vw,5rem)]">
+            Contact
+          </h2>
+          {email ? (
+            <a
+              href={email.href}
+              className="mt-10 inline-block max-w-full border-b border-ice pb-2 text-[clamp(1.2rem,2.8vw,2.15rem)] leading-snug text-ice wrap-break-word hover:text-fg"
+            >
+              {email.text}
+            </a>
+          ) : null}
+          <ul className="mt-12 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 text-xs uppercase tracking-[0.16em] text-muted">
+            {profiles.map((link) => (
+              <li key={link.label}>
+                <ExternalLink href={link.href} className="hover:text-ice">
+                  {"> "}
+                  {link.label}
+                </ExternalLink>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+      <footer className="flex flex-col gap-3 border-t border-line px-5 py-6 text-[0.72rem] uppercase tracking-[0.14em] text-dim md:flex-row md:items-center md:justify-between md:px-10">
+        <p>{name}</p>
+        <p>PSIT Kanpur</p>
+        <p>Class of {education.expected}</p>
+      </footer>
     </>
   );
 }

@@ -17,17 +17,19 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f6f3ec",
-          color: "#1a1814",
+          background: "#050505",
+          color: "#f2f2f2",
           padding: "72px",
         }}
       >
-        <div style={{ fontSize: 28, letterSpacing: 1 }}>PSIT Kanpur · 2029</div>
+        <div style={{ fontSize: 28, letterSpacing: 4, color: "#cde7e9" }}>
+          PSIT KANPUR · 2029
+        </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 88, lineHeight: 1, letterSpacing: -2 }}>
+          <div style={{ fontSize: 84, lineHeight: 1, letterSpacing: -1 }}>
             Udit Awasthi
           </div>
-          <div style={{ fontSize: 34, marginTop: 28, color: "#4a453e" }}>
+          <div style={{ fontSize: 32, marginTop: 28, color: "#b9b9b9" }}>
             CSE student, class of 2029
           </div>
         </div>
