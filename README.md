@@ -2,7 +2,7 @@
 
 Personal portfolio: a single dark page with a hero, selected work, about, and contact. Built with Next.js (App Router), TypeScript, and Tailwind CSS. Display type is Silkscreen and body type is Doto, both from Google Fonts.
 
-There is no theme toggle and no required environment variables. Motion follows `prefers-reduced-motion`.
+There is no theme toggle and no required environment variables. A WebGL dot field loads after first paint and pauses when it leaves the screen. `prefers-reduced-motion` keeps the static layout and skips smooth scroll, the custom cursor, and the 3D scene.
 
 ## Prerequisites
 
