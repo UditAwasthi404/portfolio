@@ -25,22 +25,43 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 5.5rem;
   background: var(--bg);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 body {
+  overflow-x: clip;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
+}
+
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button {
+  cursor: none;
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 1px solid var(--ice);
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
 }
 
 ::selection {
@@ -98,6 +119,7 @@ body {
 
   .hero-copy {
     animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    text-shadow: 0 0 28px rgba(5, 5, 5, 0.9);
   }
 
   .hero-copy-delay {
@@ -122,14 +144,45 @@ body {
   }
 }
 
-.hero-tilt {
-  transform-origin: center top;
-  transition: transform 0.5s cubic-bezier(0.315, 0.61, 0.355, 1);
+.hero-webgl {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-tilt {
-    transition: none;
+.hero-webgl[data-ready="true"] {
+  opacity: 1;
+}
+
+.dot-field {
+  position: absolute;
+  inset: 0;
+}
+
+.work-item {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.work-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    480px circle at var(--mx, 50%) var(--my, 30%),
+    rgba(205, 231, 233, 0.1),
+    transparent 46%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-item:hover::before,
+  .work-item:focus-within::before {
+    opacity: 1;
   }
 }
 

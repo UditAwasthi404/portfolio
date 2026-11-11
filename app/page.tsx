@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { HeroScene } from "@/components/hero-scene";
+import { Experience } from "@/components/experience";
+import { HeroStage } from "@/components/hero-stage";
 import { SiteHeader } from "@/components/site-header";
 import {
   allProjects,
@@ -40,7 +41,11 @@ function WorkItem({ project, index }: { project: Project; index: number }) {
   const number = String(index + 1).padStart(2, "0");
   return (
     <li>
-      <article className="work-item border-t border-line py-14 md:py-20">
+      <article
+        data-animate
+        data-tilt
+        className="work-item border-t border-line py-16 md:py-24"
+      >
         <div className="flex items-baseline justify-between text-[0.72rem] uppercase tracking-[0.16em] text-dim">
           <span>Project</span>
           <span>
@@ -98,20 +103,19 @@ export default function Home() {
   const email = contactLinks.find((link) => link.label === "Email");
 
   return (
-    <>
+    <Experience>
       <a className="skip-link" href="#content">
         Skip to content
       </a>
       <SiteHeader />
       <main id="content" tabIndex={-1} className="outline-none">
-        <HeroScene>
-          <section
+        <section
             id="top"
             aria-labelledby="intro-heading"
             className="relative flex min-h-[100svh] items-end overflow-hidden px-5 pt-28 pb-16 md:items-center md:px-10 md:pb-20"
           >
-            <div className="dot-field pointer-events-none absolute inset-0" aria-hidden="true" />
-            <div className="relative grid w-full items-end gap-12 md:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] md:items-center md:gap-16">
+            <HeroStage />
+            <div className="relative z-10 grid w-full items-end gap-12 md:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] md:items-center md:gap-16">
               <div className="hero-copy">
                 <h1 id="intro-heading" className="pixel text-[clamp(2.1rem,6vw,4.4rem)]">
                   {name}
@@ -125,7 +129,6 @@ export default function Home() {
               </p>
             </div>
           </section>
-        </HeroScene>
 
         <section id="work" aria-labelledby="work-heading" className="px-5 pb-8 md:px-10">
           <h2 id="work-heading" className="pixel text-sm tracking-[0.14em] text-muted">
@@ -146,12 +149,15 @@ export default function Home() {
           <h2 id="about-heading" className="pixel text-[clamp(2rem,5vw,3.4rem)]">
             About
           </h2>
-          <div className="mx-auto mt-10 flex max-w-xl flex-col gap-5 text-base leading-relaxed text-muted">
+          <div
+            data-animate
+            className="mx-auto mt-10 flex max-w-xl flex-col gap-5 text-base leading-relaxed text-muted"
+          >
             <p>{role}</p>
             <p className="text-fg">{summary}</p>
           </div>
 
-          <div className="mx-auto mt-24 max-w-xl">
+          <div data-animate className="mx-auto mt-24 max-w-xl">
             <h3 className="pixel text-2xl md:text-3xl">Education</h3>
             <div className="mt-6 flex flex-col gap-2 text-sm leading-relaxed text-muted md:text-base">
               <p className="text-fg">{education.degree}</p>
@@ -164,7 +170,7 @@ export default function Home() {
 
           <div className="mx-auto mt-24 flex max-w-xl flex-col gap-16">
             {skillGroups.map((group) => (
-              <div key={group.name}>
+              <div key={group.name} data-animate>
                 <h3 className="pixel text-2xl md:text-3xl">{group.name}</h3>
                 <p className="mt-5 text-sm leading-relaxed text-muted md:text-base">
                   {group.items.join(", ")}
@@ -182,8 +188,9 @@ export default function Home() {
         <section
           id="contact"
           aria-labelledby="contact-heading"
-          className="flex min-h-[88svh] flex-col items-center justify-center px-5 py-24 text-center md:px-10"
+          className="flex min-h-[88svh] flex-col items-center justify-center px-5 py-28 text-center md:px-10"
         >
+          <div data-animate className="flex flex-col items-center">
           <h2 id="contact-heading" className="pixel text-[clamp(2.4rem,7vw,5rem)]">
             Contact
           </h2>
@@ -205,6 +212,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          </div>
         </section>
       </main>
       <footer className="flex flex-col gap-3 border-t border-line px-5 py-6 text-[0.72rem] uppercase tracking-[0.14em] text-dim md:flex-row md:items-center md:justify-between md:px-10">
@@ -212,6 +220,6 @@ export default function Home() {
         <p>PSIT Kanpur</p>
         <p>Class of {education.expected}</p>
       </footer>
-    </>
+    </Experience>
   );
 }

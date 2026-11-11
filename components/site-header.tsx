@@ -10,6 +10,10 @@ export function SiteHeader() {
   const titleId = useId();
 
   useEffect(() => {
+    window.dispatchEvent(new CustomEvent("portfolio-menu", { detail: open }));
+  }, [open]);
+
+  useEffect(() => {
     if (!open) return;
     const panel = panelRef.current;
     const button = buttonRef.current;
