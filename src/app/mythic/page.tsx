@@ -1,10 +1,14 @@
-import MagnumOpusView from "@/components/victorian/MagnumOpusView";
+"use client";
 
-export const metadata = {
-  title: "Magnum Opus",
-  description: "Flagship architectures from the principal gallery.",
-};
+import ThemeGate from "@/components/theme/ThemeGate";
+import MagnumOpusView from "@/components/victorian/MagnumOpusView";
+import TsushimaMythicView from "@/components/tsushima/TsushimaMythicView";
 
 export default function MythicPage() {
-  return <MagnumOpusView />;
+  return (
+    <ThemeGate
+      victorian={<MagnumOpusView />}
+      tsushima={<TsushimaMythicView />}
+    />
+  );
 }

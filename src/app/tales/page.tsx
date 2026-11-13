@@ -1,11 +1,11 @@
-import FolioIndex from "@/components/victorian/FolioIndex";
+"use client";
 
-export const metadata = {
-  title: "Folios",
-  description:
-    "Engineering treatises arranged by wing, discipline, and class across the Victorian estate portfolio.",
-};
+import ThemeGate from "@/components/theme/ThemeGate";
+import FolioIndex from "@/components/victorian/FolioIndex";
+import TalesJournalView from "@/components/tsushima/TalesJournalView";
 
 export default function TalesPage() {
-  return <FolioIndex />;
+  return (
+    <ThemeGate victorian={<FolioIndex />} tsushima={<TalesJournalView />} />
+  );
 }

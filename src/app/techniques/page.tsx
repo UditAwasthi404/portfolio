@@ -1,11 +1,14 @@
-import DisciplinesView from "@/components/victorian/DisciplinesView";
+"use client";
 
-export const metadata = {
-  title: "Disciplines",
-  description:
-    "Foundation, Flow, Craft, and Vision — four schools of engineering practice.",
-};
+import ThemeGate from "@/components/theme/ThemeGate";
+import DisciplinesView from "@/components/victorian/DisciplinesView";
+import TsushimaTechniquesView from "@/components/tsushima/TsushimaTechniquesView";
 
 export default function TechniquesPage() {
-  return <DisciplinesView />;
+  return (
+    <ThemeGate
+      victorian={<DisciplinesView />}
+      tsushima={<TsushimaTechniquesView />}
+    />
+  );
 }

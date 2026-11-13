@@ -1,10 +1,14 @@
-import CorrespondenceView from "@/components/victorian/CorrespondenceView";
+"use client";
 
-export const metadata = {
-  title: "Correspondence",
-  description: "Write to the estate — contact and public directories.",
-};
+import ThemeGate from "@/components/theme/ThemeGate";
+import CorrespondenceView from "@/components/victorian/CorrespondenceView";
+import WarCouncilView from "@/components/tsushima/WarCouncilView";
 
 export default function CouncilPage() {
-  return <CorrespondenceView />;
+  return (
+    <ThemeGate
+      victorian={<CorrespondenceView />}
+      tsushima={<WarCouncilView />}
+    />
+  );
 }

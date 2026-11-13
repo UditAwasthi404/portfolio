@@ -1,10 +1,14 @@
-import ObservatoryView from "@/components/victorian/ObservatoryView";
+"use client";
 
-export const metadata = {
-  title: "Observatory",
-  description: "Live GitHub and LeetCode instruments from the estate observatory.",
-};
+import ThemeGate from "@/components/theme/ThemeGate";
+import ObservatoryView from "@/components/victorian/ObservatoryView";
+import TsushimaShrinesView from "@/components/tsushima/TsushimaShrinesView";
 
 export default function ShrinesPage() {
-  return <ObservatoryView />;
+  return (
+    <ThemeGate
+      victorian={<ObservatoryView />}
+      tsushima={<TsushimaShrinesView />}
+    />
+  );
 }

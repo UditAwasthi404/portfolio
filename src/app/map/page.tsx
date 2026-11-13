@@ -1,11 +1,11 @@
-import AtlasView from "@/components/victorian/AtlasView";
+"use client";
 
-export const metadata = {
-  title: "Atlas",
-  description:
-    "Cartography of the estate — North, Central, and South wings of engineering work.",
-};
+import ThemeGate from "@/components/theme/ThemeGate";
+import AtlasView from "@/components/victorian/AtlasView";
+import TsushimaMapView from "@/components/tsushima/TsushimaMapView";
 
 export default function MapPage() {
-  return <AtlasView />;
+  return (
+    <ThemeGate victorian={<AtlasView />} tsushima={<TsushimaMapView />} />
+  );
 }

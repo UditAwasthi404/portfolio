@@ -4,7 +4,7 @@ import {
   getProject,
   getAdjacentProjects,
 } from "@/lib/projects";
-import FolioDetail from "@/components/victorian/FolioDetail";
+import FolioDetailGate from "@/components/theme/FolioDetailGate";
 
 export function generateStaticParams() {
   return allProjects.map((p) => ({ slug: p.slug }));
@@ -17,7 +17,7 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) return { title: "Folio" };
+  if (!project) return { title: "Project" };
   return {
     title: project.title,
     description: project.tagline,
@@ -35,5 +35,5 @@ export default async function TaleProjectPage({
 
   const { prev, next } = getAdjacentProjects(slug);
 
-  return <FolioDetail project={project} prev={prev} next={next} />;
+  return <FolioDetailGate project={project} prev={prev} next={next} />;
 }

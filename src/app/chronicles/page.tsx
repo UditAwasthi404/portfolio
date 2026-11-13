@@ -1,10 +1,11 @@
-import AnnalsView from "@/components/victorian/AnnalsView";
+"use client";
 
-export const metadata = {
-  title: "Annals",
-  description: "Timeline, principles, skills, and reading from the estate memoir.",
-};
+import ThemeGate from "@/components/theme/ThemeGate";
+import AnnalsView from "@/components/victorian/AnnalsView";
+import ChroniclesLoreView from "@/components/tsushima/ChroniclesLoreView";
 
 export default function ChroniclesPage() {
-  return <AnnalsView />;
+  return (
+    <ThemeGate victorian={<AnnalsView />} tsushima={<ChroniclesLoreView />} />
+  );
 }

@@ -1,10 +1,12 @@
 @import "tailwindcss";
+@import "./tsushima-theme.css";
 
 @theme {
   --font-display: "Playfair Display", "Libre Baskerville", Georgia, serif;
   --font-serif: "Cormorant Garamond", "Source Serif 4", Georgia, serif;
   --font-body: "Source Serif 4", "Libre Baskerville", Georgia, serif;
   --font-small: "Libre Baskerville", Georgia, serif;
+  --font-jp: "Noto Serif JP", serif;
 
   --color-ink: #12100e;
   --color-soot: #1a1714;
@@ -227,3 +229,37 @@
     animation: none;
   }
 }
+
+/* When Ghost of Tsushima theme is active, swap estate atmosphere */
+body.theme-tsushima {
+  --font-display: "Cinzel", "Noto Serif JP", Georgia, serif;
+  --font-serif: "Cormorant Garamond", "Noto Serif JP", Georgia, serif;
+  --font-jp: "Noto Serif JP", serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-ink: #070709;
+  --color-washi: #f0e8d5;
+  --color-parchment: #d7ccb4;
+  --color-ash: #9a9282;
+  --color-mute: #6b6559;
+  --color-crimson: #c82829;
+  --color-gold: #e2b857;
+  --color-line: rgba(226, 184, 87, 0.2);
+  --color-line-strong: rgba(226, 184, 87, 0.45);
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(200, 40, 41, 0.11), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 85% 35%, rgba(226, 184, 87, 0.06), transparent 60%),
+    #070709;
+  color: #f0e8d5;
+  font-family: var(--font-body);
+}
+
+body.theme-tsushima .victorian-grain,
+body.theme-tsushima .victorian-vignette {
+  display: none;
+}
+
+body.theme-victorian .guiding-wind-canvas,
+body.theme-victorian .kurosawa-film-grain {
+  display: none;
+}
+

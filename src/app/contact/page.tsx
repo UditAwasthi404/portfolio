@@ -1,10 +1,14 @@
-import CorrespondenceView from "@/components/victorian/CorrespondenceView";
+"use client";
 
-export const metadata = {
-  title: "Contact",
-  description: "Correspondence with Udit Awasthi.",
-};
+import ThemeGate from "@/components/theme/ThemeGate";
+import CorrespondenceView from "@/components/victorian/CorrespondenceView";
+import WarCouncilView from "@/components/tsushima/WarCouncilView";
 
 export default function ContactPage() {
-  return <CorrespondenceView />;
+  return (
+    <ThemeGate
+      victorian={<CorrespondenceView />}
+      tsushima={<WarCouncilView />}
+    />
+  );
 }

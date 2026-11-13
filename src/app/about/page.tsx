@@ -1,10 +1,11 @@
-import AnnalsView from "@/components/victorian/AnnalsView";
+"use client";
 
-export const metadata = {
-  title: "About",
-  description: "Annals of Udit Awasthi — education, principles, and timeline.",
-};
+import ThemeGate from "@/components/theme/ThemeGate";
+import AnnalsView from "@/components/victorian/AnnalsView";
+import ChroniclesLoreView from "@/components/tsushima/ChroniclesLoreView";
 
 export default function AboutPage() {
-  return <AnnalsView />;
+  return (
+    <ThemeGate victorian={<AnnalsView />} tsushima={<ChroniclesLoreView />} />
+  );
 }

@@ -1,10 +1,11 @@
-import CabinetView from "@/components/victorian/CabinetView";
+"use client";
 
-export const metadata = {
-  title: "Cabinet",
-  description: "Instruments and brass seals of the engineering atelier.",
-};
+import ThemeGate from "@/components/theme/ThemeGate";
+import CabinetView from "@/components/victorian/CabinetView";
+import TsushimaGearView from "@/components/tsushima/TsushimaGearView";
 
 export default function GearPage() {
-  return <CabinetView />;
+  return (
+    <ThemeGate victorian={<CabinetView />} tsushima={<TsushimaGearView />} />
+  );
 }

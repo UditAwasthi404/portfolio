@@ -1,10 +1,11 @@
-import FolioIndex from "@/components/victorian/FolioIndex";
+"use client";
 
-export const metadata = {
-  title: "Work",
-  description: "Engineering folios from the Victorian estate portfolio.",
-};
+import ThemeGate from "@/components/theme/ThemeGate";
+import FolioIndex from "@/components/victorian/FolioIndex";
+import TalesJournalView from "@/components/tsushima/TalesJournalView";
 
 export default function WorkPage() {
-  return <FolioIndex />;
+  return (
+    <ThemeGate victorian={<FolioIndex />} tsushima={<TalesJournalView />} />
+  );
 }
