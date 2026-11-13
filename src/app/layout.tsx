@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config";
-import { TsushimaProvider } from "@/components/tsushima/TsushimaContext";
-import GuidingWindCanvas from "@/components/tsushima/GuidingWindCanvas";
-import TsushimaNavbar from "@/components/tsushima/TsushimaNavbar";
-import TsushimaFooter from "@/components/tsushima/TsushimaFooter";
+import { VictorianProvider } from "@/components/victorian/VictorianProvider";
+import VictorianNav from "@/components/victorian/VictorianNav";
+import VictorianFooter from "@/components/victorian/VictorianFooter";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} — Ghost of Tsushima · Developer Chronicles`,
-    template: `%s · ${siteConfig.name} — Ghost of Tsushima`,
+    default: `${siteConfig.name} — Victorian Estate Portfolio`,
+    template: `%s · ${siteConfig.name}`,
   },
-  description:
-    "CSE student at PSIT Kanpur, class of 2029. Building full-stack, real-time and AI agent systems — Zynon, AgentOS, LiveScope, Kairos, TinyRedis, and more in a Ghost of Tsushima chronicle.",
+  description: `${siteConfig.role}. ${siteConfig.summary}`,
 };
 
 export default function RootLayout({
@@ -30,18 +28,18 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+JP:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
           rel="stylesheet"
         />
       </head>
       <body>
-        <TsushimaProvider>
-          <GuidingWindCanvas />
-          <div className="kurosawa-film-grain" aria-hidden="true" />
-          <TsushimaNavbar />
-          <main className="got-main">{children}</main>
-          <TsushimaFooter />
-        </TsushimaProvider>
+        <VictorianProvider>
+          <div className="victorian-grain" aria-hidden="true" />
+          <div className="victorian-vignette" aria-hidden="true" />
+          <VictorianNav />
+          <main className="vic-main">{children}</main>
+          <VictorianFooter />
+        </VictorianProvider>
       </body>
     </html>
   );

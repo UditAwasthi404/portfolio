@@ -4,7 +4,7 @@ import {
   getProject,
   getAdjacentProjects,
 } from "@/lib/projects";
-import TaleScrollDetail from "@/components/tsushima/TaleScrollDetail";
+import FolioDetail from "@/components/victorian/FolioDetail";
 
 export function generateStaticParams() {
   return allProjects.map((p) => ({ slug: p.slug }));
@@ -17,14 +17,14 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) return { title: "Mission" };
+  if (!project) return { title: "Work" };
   return {
-    title: `The Tale of ${project.title} (${project.japaneseTitle})`,
+    title: project.title,
     description: project.tagline,
   };
 }
 
-export default async function ProjectPage({
+export default async function WorkProjectPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -35,5 +35,5 @@ export default async function ProjectPage({
 
   const { prev, next } = getAdjacentProjects(slug);
 
-  return <TaleScrollDetail project={project} prev={prev} next={next} />;
+  return <FolioDetail project={project} prev={prev} next={next} />;
 }

@@ -1,11 +1,10 @@
-import ChroniclesLoreView from "@/components/tsushima/ChroniclesLoreView";
+import AnnalsView from "@/components/victorian/AnnalsView";
 
 export const metadata = {
-  title: "Origins & Chronicles",
-  description:
-    "The timeline, Bushido code, library of scrolls, and future horizon campaigns of Udit Awasthi.",
+  title: "About",
+  description: "Annals of Udit Awasthi — education, principles, and timeline.",
 };
 
 export default function AboutPage() {
-  return <ChroniclesLoreView />;
+  return <AnnalsView />;
 }

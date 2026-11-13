@@ -1,11 +1,10 @@
-import WarCouncilView from "@/components/tsushima/WarCouncilView";
+import CorrespondenceView from "@/components/victorian/CorrespondenceView";
 
 export const metadata = {
-  title: "War Council — Summon the Ghost",
-  description:
-    "Open a messenger channel or light the signal beacon to connect with Udit Awasthi.",
+  title: "Correspondence",
+  description: "Write to the estate — contact and public directories.",
 };
 
 export default function CouncilPage() {
-  return <WarCouncilView />;
+  return <CorrespondenceView />;
 }

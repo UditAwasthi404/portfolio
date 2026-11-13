@@ -1,11 +1,10 @@
-import WarCouncilView from "@/components/tsushima/WarCouncilView";
+import CorrespondenceView from "@/components/victorian/CorrespondenceView";
 
 export const metadata = {
-  title: "War Council & Contact",
-  description:
-    "Open a messenger channel or light the signal beacon to connect with Udit Awasthi.",
+  title: "Contact",
+  description: "Correspondence with Udit Awasthi.",
 };
 
 export default function ContactPage() {
-  return <WarCouncilView />;
+  return <CorrespondenceView />;
 }

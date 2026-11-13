@@ -1,0 +1,135 @@
+[
+  {
+    "slug": "agentos",
+    "title": "AgentOS",
+    "category": "ai-agents",
+    "status": "active",
+    "year": "2025–2026",
+    "tagline": "Self-hosted AI agent runtime with turn gateways, scoped memory, and peer messaging between bots.",
+    "description": "Building an agentic runtime with a WebSocket turn gateway, LLM provider adapters, scoped memory, human approvals, and peer messaging between bots. Docker-backed browser tools, plus an Electron desktop client backed by PostgreSQL, Redis, and MinIO.",
+    "mission": "Run durable, multi-agent workflows locally with approvals, memory, and tool isolation instead of treating agents as disposable chat sessions.",
+    "problem": "Most agent demos are single-turn chat wrappers. Production agent systems need turn orchestration, memory scoping, human-in-the-loop gates, and safe tool execution.",
+    "solution": "A self-hosted runtime with WebSocket turn gateway, provider adapters, scoped memory, peer bot messaging, Docker browser tools, and an Electron client over PostgreSQL, Redis, and MinIO.",
+    "architecture": "Electron desktop client → WebSocket turn gateway → LLM provider adapters + scoped memory store → approval gates & peer messaging → Docker/Playwright tool sandboxes → PostgreSQL / Redis / MinIO persistence.",
+    "highlights": [
+      "WebSocket turn gateway for multi-step agent loops",
+      "Scoped memory with human approval checkpoints",
+      "Peer messaging between bots",
+      "Docker-backed browser tools via Playwright",
+      "Electron desktop client with Postgres, Redis, and MinIO"
+    ],
+    "stack": [
+      "TypeScript",
+      "Vercel AI SDK",
+      "Docker",
+      "Playwright",
+      "Electron",
+      "PostgreSQL",
+      "Redis",
+      "MinIO"
+    ],
+    "canonicalPath": "https://github.com/UditAwasthi404/DeadLettersBot",
+    "relatedRepos": [],
+    "apps": [
+      "runtime",
+      "desktop",
+      "tools"
+    ]
+  },
+  {
+    "slug": "shelfsense",
+    "title": "ShelfSense",
+    "category": "computer-vision",
+    "status": "completed",
+    "year": "2025",
+    "tagline": "YOLOv8 shelf auditing against planograms with a live FastAPI dashboard — Everseen CV AI Hackathon.",
+    "description": "Team of two. YOLOv8 and OpenCV shelf auditing against a planogram, with a FastAPI and SSE live dashboard. Built for the Everseen CV AI Hackathon at E-Cell IIT Bombay.",
+    "mission": "Detect planogram compliance in retail shelves in real time and surface mismatches to operators instantly.",
+    "problem": "Manual shelf audits are slow and inconsistent. Retail teams need computer-vision feedback that compares live shelf state to planogram intent.",
+    "solution": "YOLOv8 + OpenCV detection pipeline feeding a FastAPI backend with Server-Sent Events for a live compliance dashboard.",
+    "architecture": "Camera / image ingest → YOLOv8 + OpenCV planogram comparison → FastAPI API → SSE live dashboard.",
+    "highlights": [
+      "YOLOv8 shelf product detection",
+      "OpenCV planogram comparison",
+      "FastAPI + SSE live dashboard",
+      "Everseen CV AI Hackathon, E-Cell IIT Bombay"
+    ],
+    "stack": [
+      "YOLOv8",
+      "OpenCV",
+      "FastAPI",
+      "SSE",
+      "Python"
+    ],
+    "canonicalPath": "portfolio/shelfsense",
+    "relatedRepos": [],
+    "apps": [
+      "cv-pipeline",
+      "dashboard"
+    ]
+  },
+  {
+    "slug": "communication-coach-ai",
+    "title": "Communication Coach AI",
+    "category": "ai-coaching",
+    "status": "active",
+    "year": "2025",
+    "tagline": "An AI-powered dojo for mastering speech, articulation, and executive presence through real-time feedback.",
+    "description": "Communication Coach AI is a full-stack Next.js 15 platform built to help engineers and leaders sharpen their spoken communication. It ingests speech and YouTube playlists, analyzes pacing, filler words, clarity, and rhetorical structure, and generates personalized coaching drills.",
+    "mission": "Build an AI-powered platform for improving communication skills through deliberate practice and personalized feedback loops.",
+    "problem": "Most people struggle with public speaking, technical explanations, and high-stakes communication, yet lack access to personalized coaching and immediate objective feedback.",
+    "solution": "A Next.js 15 App Router application combining server components for structured curriculum delivery, interactive client coaching sessions, YouTube playlist ingestion pipelines, and OpenAI-powered speech pattern analysis.",
+    "architecture": "Next.js 15 App Router → Server Actions & API Routes → Speech & Transcript Analysis Pipeline + YouTube Ingestion Worker → Personalized Feedback & Drill Engine.",
+    "highlights": [
+      "Real-time speech pattern and clarity analysis",
+      "Automated YouTube playlist ingestion for communication case studies",
+      "Personalized speaking drills and iterative feedback loops",
+      "Clean, distraction-free dojo interface built with Tailwind CSS"
+    ],
+    "stack": [
+      "Next.js 15",
+      "TypeScript",
+      "Tailwind CSS",
+      "OpenAI API",
+      "React"
+    ],
+    "canonicalPath": "content/field-reports/communication-coach-ai.mdx",
+    "relatedRepos": [],
+    "apps": [
+      "web",
+      "ai-pipeline"
+    ]
+  },
+  {
+    "slug": "distributed-task-queue",
+    "title": "KazeQueue — Distributed Task Engine",
+    "category": "systems",
+    "status": "completed",
+    "year": "2024–2025",
+    "tagline": "A lightweight distributed task queue and worker orchestrator built on Redis primitives.",
+    "description": "An experimental systems project exploring how distributed background job processing works under the hood. Implements producer-consumer queues, delayed scheduling, exponential backoff retries, dead-letter queues, and worker heartbeats using Redis and Node.js worker processes.",
+    "mission": "Understand distributed job orchestration by building a fault-tolerant producer-consumer queue from raw Redis primitives.",
+    "problem": "Treating job queues like BullMQ or Celery as magic black boxes hides critical failure modes: stalled workers, duplicate execution, poison pills, and backpressure.",
+    "solution": "Custom queue engine with atomic Redis operations, leased job locks, heartbeat monitoring, configurable retry policies, and multi-process worker pools.",
+    "architecture": "Producer SDK → Redis Lists/Sorted Sets (Delayed & Active Queues) → Worker Pool Processes → Heartbeat Monitor & Dead-Letter Queue.",
+    "highlights": [
+      "Producer-consumer architecture with atomic job leasing",
+      "Exponential backoff retries and dead-letter queue isolation",
+      "Worker process supervision and stalled-job recovery",
+      "Direct precursor to production queue patterns used in Zynon and LiveScope"
+    ],
+    "stack": [
+      "Node.js",
+      "TypeScript",
+      "Redis",
+      "Worker Threads",
+      "Docker"
+    ],
+    "canonicalPath": "content/experiments",
+    "relatedRepos": [],
+    "apps": [
+      "queue-core",
+      "worker-daemon"
+    ]
+  }
+]

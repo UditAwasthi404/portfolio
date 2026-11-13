@@ -1,11 +1,11 @@
-import TalesJournalView from "@/components/tsushima/TalesJournalView";
+import FolioIndex from "@/components/victorian/FolioIndex";
 
 export const metadata = {
-  title: "Journal — All 16 Tales of Tsushima",
+  title: "Folios",
   description:
-    "Explore all 16 engineering projects documented as Ghost of Tsushima Tales across Act I (Izuhara), Act II (Toyotama), and Act III (Kamiagata).",
+    "Engineering treatises arranged by wing, discipline, and class across the Victorian estate portfolio.",
 };
 
 export default function TalesPage() {
-  return <TalesJournalView />;
+  return <FolioIndex />;
 }

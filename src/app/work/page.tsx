@@ -1,11 +1,10 @@
-import TalesJournalView from "@/components/tsushima/TalesJournalView";
+import FolioIndex from "@/components/victorian/FolioIndex";
 
 export const metadata = {
-  title: "Work & Tales — All 16 Strongholds",
-  description:
-    "Complete archive of all 16 engineering projects and Tales of Tsushima.",
+  title: "Work",
+  description: "Engineering folios from the Victorian estate portfolio.",
 };
 
 export default function WorkPage() {
-  return <TalesJournalView />;
+  return <FolioIndex />;
 }

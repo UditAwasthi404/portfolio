@@ -1,16 +1,28 @@
 # Udit Awasthi — Portfolio
 
-Personal portfolio for Udit Awasthi, built as a Ghost of Tsushima chronicle: project scrolls, island map, gear, shrines, and live GitHub / LeetCode surfaces.
+Personal portfolio framed as a Victorian estate archive: folios, atlas, disciplines, cabinet, observatory, and correspondence.
 
 ## Tech Stack
 
 - Next.js 16 (App Router)
 - TypeScript
 - Tailwind CSS v4
-- Framer Motion
-- React Three Fiber / Three.js
 - Lucide React
 - MDX Content
+
+## Rooms
+
+| Route | Label |
+|-------|-------|
+| `/` | Frontispiece |
+| `/tales` | Folios |
+| `/mythic` | Magnum Opus |
+| `/map` | Atlas |
+| `/techniques` | Disciplines |
+| `/gear` | Cabinet |
+| `/shrines` | Observatory |
+| `/chronicles` | Annals |
+| `/council` | Correspondence |
 
 ## Getting Started
 
@@ -21,26 +33,13 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Controls
-
-- `G` — summon Guiding Wind
-- `K` — toggle Kurosawa cinema mode
-
 ## Content
 
-- Identity & social links: `src/lib/config.ts`
-- Timeline, philosophy, skills: `src/lib/content.ts`
-- Project catalog: `content/projects.json` + `src/lib/projects.ts`
-- MDX field reports: `content/`
-
-## Scripts
-
-```bash
-npm run lint
-npm run build
-npm start
-```
+- Identity: `src/lib/config.ts`
+- Timeline & skills: `src/lib/content.ts`
+- Projects: `content/projects.json` + `src/lib/projects.ts`
+- Lore: `src/lib/victorian-lore.ts`
 
 ## Deploy
 
-Vercel-ready. Import this GitLab repository, keep the Next.js preset, and deploy.
+Vercel-ready. Import this GitLab repository and deploy with the Next.js preset.

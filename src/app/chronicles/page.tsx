@@ -1,11 +1,10 @@
-import ChroniclesLoreView from "@/components/tsushima/ChroniclesLoreView";
+import AnnalsView from "@/components/victorian/AnnalsView";
 
 export const metadata = {
-  title: "Chronicles & Bushido — Origins of the Ghost",
-  description:
-    "The timeline, Bushido code, library of scrolls, and future horizon campaigns of Udit Awasthi.",
+  title: "Annals",
+  description: "Timeline, principles, skills, and reading from the estate memoir.",
 };
 
 export default function ChroniclesPage() {
-  return <ChroniclesLoreView />;
+  return <AnnalsView />;
 }
