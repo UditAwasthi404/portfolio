@@ -4,24 +4,14 @@ import React, { useState } from "react";
 import { siteConfig } from "@/lib/config";
 import { getSocialProfiles } from "@/lib/social";
 import { useTsushima } from "./TsushimaContext";
-import { BatmanCouncilView } from "@/components/batman/BatmanSectionViews";
-import { AxiomDirectView } from "@/components/axiom/AxiomSectionViews";
 
 export default function WarCouncilView() {
-  const { realm, playTaikoDrum, summonGuidingWind } = useTsushima();
+  const { playTaikoDrum, summonGuidingWind } = useTsushima();
   const profiles = getSocialProfiles();
 
   const [senderName, setSenderName] = useState("");
   const [senderClan, setSenderClan] = useState("");
   const [missionBrief, setMissionBrief] = useState("");
-
-  if (realm === "axiom") {
-    return <AxiomDirectView />;
-  }
-
-  if (realm === "batman") {
-    return <BatmanCouncilView />;
-  }
 
   const handleDispatchScroll = (e: React.FormEvent) => {
     e.preventDefault();

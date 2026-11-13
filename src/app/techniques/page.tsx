@@ -5,20 +5,10 @@ import Link from "next/link";
 import { fourStances } from "@/lib/tsushima-lore";
 import { getProjectsByStance, type StanceType } from "@/lib/projects";
 import { useTsushima } from "@/components/tsushima/TsushimaContext";
-import { BatmanTechniquesView } from "@/components/batman/BatmanSectionViews";
-import { AxiomTechniquesView } from "@/components/axiom/AxiomSectionViews";
 
 export default function TechniquesPage() {
-  const { realm, playKatanaSlash, playTaikoDrum } = useTsushima();
+  const { playKatanaSlash, playTaikoDrum } = useTsushima();
   const [activeStanceId, setActiveStanceId] = useState<StanceType>("stone");
-
-  if (realm === "axiom") {
-    return <AxiomTechniquesView />;
-  }
-
-  if (realm === "batman") {
-    return <BatmanTechniquesView />;
-  }
 
   const activeStance =
     fourStances.find((s) => s.id === activeStanceId) || fourStances[0];

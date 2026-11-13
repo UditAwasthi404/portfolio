@@ -32,19 +32,8 @@ const TsushimaSanctuary3D = dynamic(
   }
 );
 
-const BatmanHomeView = dynamic(
-  () => import("@/components/batman/BatmanHomeView"),
-  { ssr: false }
-);
-
-const AxiomHomeView = dynamic(
-  () => import("@/components/axiom/AxiomHomeView"),
-  { ssr: false }
-);
-
 export default function HomePage() {
   const {
-    realm,
     summonGuidingWind,
     toggleKurosawa,
     kurosawaMode,
@@ -53,14 +42,6 @@ export default function HomePage() {
   } = useTsushima();
 
   const [standoffDrawn, setStandoffDrawn] = useState(false);
-
-  if (realm === "axiom") {
-    return <AxiomHomeView />;
-  }
-
-  if (realm === "batman") {
-    return <BatmanHomeView />;
-  }
 
   const mythicProjects = getMythicProjects();
   const izuharaProjects = getProjectsByRegion("izuhara");

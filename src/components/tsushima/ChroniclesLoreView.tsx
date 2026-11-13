@@ -11,18 +11,8 @@ import {
   futureItems,
   secretContent,
 } from "@/lib/content";
-import { useTsushima } from "./TsushimaContext";
-import { BatmanChroniclesView } from "@/components/batman/BatmanSectionViews";
-import { AxiomTrajectoryView } from "@/components/axiom/AxiomSectionViews";
 
 export default function ChroniclesLoreView() {
-  const { realm } = useTsushima();
-  if (realm === "axiom") {
-    return <AxiomTrajectoryView />;
-  }
-  if (realm === "batman") {
-    return <BatmanChroniclesView />;
-  }
   return (
     <div>
       {/* Hero Banner */}

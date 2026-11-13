@@ -5,20 +5,10 @@ import Link from "next/link";
 import { ghostArmorSets, sacredCharms } from "@/lib/tsushima-lore";
 import { allProjects } from "@/lib/projects";
 import { useTsushima } from "@/components/tsushima/TsushimaContext";
-import { BatmanGearView } from "@/components/batman/BatmanSectionViews";
-import { AxiomPrimitivesView } from "@/components/axiom/AxiomSectionViews";
 
 export default function GearArsenalPage() {
-  const { realm, playKatanaSlash, playTaikoDrum } = useTsushima();
+  const { playKatanaSlash, playTaikoDrum } = useTsushima();
   const [equippedArmorId, setEquippedArmorId] = useState(ghostArmorSets[0].id);
-
-  if (realm === "axiom") {
-    return <AxiomPrimitivesView />;
-  }
-
-  if (realm === "batman") {
-    return <BatmanGearView />;
-  }
 
   const equippedArmor =
     ghostArmorSets.find((a) => a.id === equippedArmorId) || ghostArmorSets[0];

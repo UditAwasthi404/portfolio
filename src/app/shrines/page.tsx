@@ -4,8 +4,6 @@ import React, { useState, useEffect, useCallback } from "react";
 import { siteConfig } from "@/lib/config";
 import { haikuThemes } from "@/lib/tsushima-lore";
 import { useTsushima } from "@/components/tsushima/TsushimaContext";
-import { BatmanShrinesView } from "@/components/batman/BatmanSectionViews";
-import { AxiomTelemetryView } from "@/components/axiom/AxiomSectionViews";
 import type { GitHubProfile, GitHubRepo, LeetCodeStats } from "@/types";
 
 const BAMBOO_COMBOS = [
@@ -15,7 +13,7 @@ const BAMBOO_COMBOS = [
 ];
 
 export default function ShrinesDojoPage() {
-  const { realm, playFluteChime, playKatanaSlash, playTaikoDrum } = useTsushima();
+  const { playFluteChime, playKatanaSlash, playTaikoDrum } = useTsushima();
 
   // Haiku Composer State
   const [selectedThemeIdx, setSelectedThemeIdx] = useState(0);
@@ -108,14 +106,6 @@ export default function ShrinesDojoPage() {
       })
       .catch(() => {});
   }, []);
-
-  if (realm === "axiom") {
-    return <AxiomTelemetryView />;
-  }
-
-  if (realm === "batman") {
-    return <BatmanShrinesView />;
-  }
 
   return (
     <div>

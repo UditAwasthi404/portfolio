@@ -9,8 +9,6 @@ import {
   type IslandRegion,
 } from "@/lib/projects";
 import { useTsushima } from "@/components/tsushima/TsushimaContext";
-import { BatmanMapView } from "@/components/batman/BatmanSectionViews";
-import { AxiomTopologyMapView } from "@/components/axiom/AxiomSectionViews";
 
 const REGIONS: {
   id: IslandRegion;
@@ -54,21 +52,13 @@ const REGIONS: {
 ];
 
 export default function IslandMapPage() {
-  const { realm, summonGuidingWind, playTaikoDrum, playKatanaSlash } = useTsushima();
+  const { summonGuidingWind, playTaikoDrum, playKatanaSlash } = useTsushima();
   const [selectedProject, setSelectedProject] = useState<EnrichedProject>(
     allProjects[0]
   );
   const [activeRegionFilter, setActiveRegionFilter] = useState<
     IslandRegion | "all"
   >("all");
-
-  if (realm === "axiom") {
-    return <AxiomTopologyMapView />;
-  }
-
-  if (realm === "batman") {
-    return <BatmanMapView />;
-  }
 
   const visibleMarkers =
     activeRegionFilter === "all"

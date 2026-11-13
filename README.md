@@ -1,6 +1,6 @@
 # Udit Awasthi — Portfolio
 
-Personal portfolio for Udit Awasthi. Design and themes come from The Archive: three switchable realms (Axiom, Ghost of Tsushima, Batman) with project scrolls, map, gear, shrines, and live GitHub / LeetCode surfaces. Content and identity come from this portfolio repository.
+Personal portfolio for Udit Awasthi, built as a Ghost of Tsushima chronicle: project scrolls, island map, gear, shrines, and live GitHub / LeetCode surfaces.
 
 ## Tech Stack
 
@@ -12,16 +12,6 @@ Personal portfolio for Udit Awasthi. Design and themes come from The Archive: th
 - Lucide React
 - MDX Content
 
-## Themes
-
-| Realm | Look |
-|-------|------|
-| Axiom | Pure white, specification-index editorial |
-| Tsushima | Sumi-e Ghost of Tsushima chronicles |
-| Batman | Gotham / Batcave tactical UI |
-
-Press `T` or use the theme toggle to cycle realms.
-
 ## Getting Started
 
 ```bash
@@ -30,6 +20,11 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+## Controls
+
+- `G` — summon Guiding Wind
+- `K` — toggle Kurosawa cinema mode
 
 ## Content
 
@@ -48,4 +43,4 @@ npm start
 
 ## Deploy
 
-Vercel-ready. Import this GitLab repository, keep the Next.js preset, and deploy. No environment variables are required for the static identity and project pages; optional live stats APIs use public GitHub / LeetCode endpoints.
+Vercel-ready. Import this GitLab repository, keep the Next.js preset, and deploy.

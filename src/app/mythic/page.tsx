@@ -4,20 +4,10 @@ import React from "react";
 import Link from "next/link";
 import { getMythicProjects } from "@/lib/projects";
 import { useTsushima } from "@/components/tsushima/TsushimaContext";
-import { BatmanMythicView } from "@/components/batman/BatmanSectionViews";
-import { AxiomProofsView } from "@/components/axiom/AxiomSectionViews";
 
 export default function MythicTalesPage() {
-  const { realm, playTaikoDrum, summonGuidingWind } = useTsushima();
+  const { playTaikoDrum, summonGuidingWind } = useTsushima();
   const mythicTales = getMythicProjects();
-
-  if (realm === "axiom") {
-    return <AxiomProofsView />;
-  }
-
-  if (realm === "batman") {
-    return <BatmanMythicView />;
-  }
 
   return (
     <div>

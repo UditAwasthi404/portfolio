@@ -7,46 +7,11 @@ import React, {
   useEffect,
   useCallback,
   useRef,
-  useSyncExternalStore,
 } from "react";
 
 export type SeasonFoliage = "autumn" | "ginkgo" | "sakura" | "ash";
-export type PortfolioRealm = "tsushima" | "batman" | "axiom";
-
-export const REALM_ORDER: PortfolioRealm[] = ["axiom", "tsushima", "batman"];
-const DEFAULT_REALM: PortfolioRealm = "axiom";
-const REALM_STORAGE_KEY = "portfolio-realm";
-const REALM_CHANGE_EVENT = "portfolio-realm-change";
-
-function readRealm(): PortfolioRealm {
-  const saved = window.localStorage.getItem(REALM_STORAGE_KEY);
-  return saved && (REALM_ORDER as string[]).includes(saved)
-    ? (saved as PortfolioRealm)
-    : DEFAULT_REALM;
-}
-
-function writeRealm(r: PortfolioRealm) {
-  window.localStorage.setItem(REALM_STORAGE_KEY, r);
-  window.dispatchEvent(new Event(REALM_CHANGE_EVENT));
-}
-
-function subscribeRealm(onChange: () => void) {
-  window.addEventListener(REALM_CHANGE_EVENT, onChange);
-  window.addEventListener("storage", onChange);
-  return () => {
-    window.removeEventListener(REALM_CHANGE_EVENT, onChange);
-    window.removeEventListener("storage", onChange);
-  };
-}
 
 interface TsushimaContextValue {
-  realm: PortfolioRealm;
-  setRealm: (r: PortfolioRealm) => void;
-  toggleRealm: () => void;
-  detectiveVision: boolean;
-  toggleDetectiveVision: () => void;
-  batSignalActive: boolean;
-  toggleBatSignal: () => void;
   kurosawaMode: boolean;
   toggleKurosawa: () => void;
   soundEnabled: boolean;
@@ -58,7 +23,6 @@ interface TsushimaContextValue {
   playTaikoDrum: () => void;
   playKatanaSlash: () => void;
   playFluteChime: () => void;
-  playSonarPulse: () => void;
 }
 
 const TsushimaContext = createContext<TsushimaContextValue | null>(null);
@@ -72,38 +36,12 @@ export function useTsushima() {
 }
 
 export function TsushimaProvider({ children }: { children: React.ReactNode }) {
-  const realm = useSyncExternalStore(
-    subscribeRealm,
-    readRealm,
-    () => DEFAULT_REALM
-  );
-  const [detectiveVision, setDetectiveVision] = useState(false);
-  const [batSignalActive, setBatSignalActive] = useState(true);
   const [kurosawaMode, setKurosawaMode] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [foliage, setFoliage] = useState<SeasonFoliage>("autumn");
   const [windGustActive, setWindGustActive] = useState(false);
 
   const audioCtxRef = useRef<AudioContext | null>(null);
-
-  const setRealm = useCallback((r: PortfolioRealm) => {
-    writeRealm(r);
-  }, []);
-
-  const toggleRealm = useCallback(() => {
-    const current = readRealm();
-    writeRealm(
-      REALM_ORDER[(REALM_ORDER.indexOf(current) + 1) % REALM_ORDER.length]
-    );
-  }, []);
-
-  const toggleDetectiveVision = useCallback(() => {
-    setDetectiveVision((prev) => !prev);
-  }, []);
-
-  const toggleBatSignal = useCallback(() => {
-    setBatSignalActive((prev) => !prev);
-  }, []);
 
   const ensureAudioContext = useCallback(() => {
     if (typeof window === "undefined") return null;
@@ -193,28 +131,6 @@ export function TsushimaProvider({ children }: { children: React.ReactNode }) {
     osc.stop(now + 0.95);
   }, [soundEnabled, ensureAudioContext]);
 
-  const playSonarPulse = useCallback(() => {
-    if (!soundEnabled) return;
-    const ctx = ensureAudioContext();
-    if (!ctx) return;
-
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(1120, now);
-    osc.frequency.exponentialRampToValueAtTime(540, now + 0.32);
-
-    gain.gain.setValueAtTime(0.12, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.48);
-  }, [soundEnabled, ensureAudioContext]);
-
   const playWindWhoosh = useCallback(() => {
     if (!soundEnabled) return;
     const ctx = ensureAudioContext();
@@ -287,7 +203,6 @@ export function TsushimaProvider({ children }: { children: React.ReactNode }) {
     });
   }, [ensureAudioContext]);
 
-  // Keyboard shortcuts: T = Toggle Theme, G = Wind/Sonar, K = Kurosawa/Detective
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (
@@ -296,27 +211,20 @@ export function TsushimaProvider({ children }: { children: React.ReactNode }) {
       ) {
         return;
       }
-      if (e.key.toLowerCase() === "t") {
-        toggleRealm();
-      } else if (e.key.toLowerCase() === "g") {
+      if (e.key.toLowerCase() === "g") {
         summonGuidingWind();
       } else if (e.key.toLowerCase() === "k") {
-        if (realm === "batman") {
-          toggleDetectiveVision();
-        } else {
-          toggleKurosawa();
-        }
+        toggleKurosawa();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [summonGuidingWind, toggleKurosawa, toggleDetectiveVision, toggleRealm, realm]);
+  }, [summonGuidingWind, toggleKurosawa]);
 
   const rootClass = [
     "tsushima-root",
-    `realm-${realm}`,
-    kurosawaMode && realm === "tsushima" ? "kurosawa-active" : "",
-    detectiveVision && realm === "batman" ? "detective-vision-active" : "",
+    "realm-tsushima",
+    kurosawaMode ? "kurosawa-active" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -324,13 +232,6 @@ export function TsushimaProvider({ children }: { children: React.ReactNode }) {
   return (
     <TsushimaContext.Provider
       value={{
-        realm,
-        setRealm,
-        toggleRealm,
-        detectiveVision,
-        toggleDetectiveVision,
-        batSignalActive,
-        toggleBatSignal,
         kurosawaMode,
         toggleKurosawa,
         soundEnabled,
@@ -342,7 +243,6 @@ export function TsushimaProvider({ children }: { children: React.ReactNode }) {
         playTaikoDrum,
         playKatanaSlash,
         playFluteChime,
-        playSonarPulse,
       }}
     >
       <div className={rootClass}>{children}</div>

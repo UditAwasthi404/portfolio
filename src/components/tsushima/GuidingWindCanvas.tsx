@@ -27,11 +27,9 @@ const FOLIAGE_PALETTES: Record<SeasonFoliage, string[]> = {
 
 export default function GuidingWindCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const { realm, foliage, windGustActive, detectiveVision } = useTsushima();
+  const { foliage, windGustActive } = useTsushima();
   const gustRef = useRef(windGustActive);
   const foliageRef = useRef(foliage);
-  const realmRef = useRef(realm);
-  const detRef = useRef(detectiveVision);
 
   useEffect(() => {
     gustRef.current = windGustActive;
@@ -40,14 +38,6 @@ export default function GuidingWindCanvas() {
   useEffect(() => {
     foliageRef.current = foliage;
   }, [foliage]);
-
-  useEffect(() => {
-    realmRef.current = realm;
-  }, [realm]);
-
-  useEffect(() => {
-    detRef.current = detectiveVision;
-  }, [detectiveVision]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -116,78 +106,6 @@ export default function GuidingWindCanvas() {
       ctx.clearRect(0, 0, width, height);
 
       const isGust = gustRef.current;
-      const isBatman = realmRef.current === "batman";
-      const isAxiom = realmRef.current === "axiom";
-
-      if (isAxiom) {
-        // Pure White Theme III: No floating particle clutter — clean architectural canvas
-        animationFrameId = requestAnimationFrame(render);
-        return;
-      }
-
-      if (isBatman) {
-        // GOTHAM RAIN + BAT SWARM + SONAR PULSE
-        for (const p of particles) {
-          p.y += (8.5 + p.vy * 4) * (isGust ? 1.8 : 1);
-          p.x -= 1.2;
-
-          if (p.y > height + 40) {
-            p.y = -30;
-            p.x = Math.random() * (width + 120);
-          }
-          if (p.x < -50) {
-            p.x = width + 50;
-          }
-
-          ctx.save();
-          if (p.kind === "ember") {
-            // Flying Bat Silhouette
-            p.swayPhase += 0.14;
-            const wingFlap = Math.sin(p.swayPhase) * 4;
-            ctx.translate(p.x, p.y);
-            ctx.fillStyle = detRef.current
-              ? "rgba(92, 225, 255, 0.7)"
-              : "rgba(245, 197, 24, 0.48)";
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(-p.size * 1.6, -wingFlap);
-            ctx.lineTo(-p.size * 0.7, p.size * 0.4);
-            ctx.lineTo(0, p.size * 0.2);
-            ctx.lineTo(p.size * 0.7, p.size * 0.4);
-            ctx.lineTo(p.size * 1.6, -wingFlap);
-            ctx.closePath();
-            ctx.fill();
-          } else {
-            // Gotham Rain Streak
-            ctx.strokeStyle = detRef.current
-              ? "rgba(92, 225, 255, 0.25)"
-              : "rgba(180, 215, 240, 0.16)";
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p.x - 3, p.y + 18);
-            ctx.stroke();
-          }
-          ctx.restore();
-        }
-
-        // Sonar Radar Ring when Gust/Pulse is triggered
-        if (isGust || detRef.current) {
-          const radius = ((tick * 340) % Math.max(width, height)) * 0.75;
-          ctx.save();
-          ctx.strokeStyle = "rgba(92, 225, 255, 0.35)";
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(width * 0.5, height * 0.5, radius, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        animationFrameId = requestAnimationFrame(render);
-        return;
-      }
-
-      // TSUSHIMA GUIDING WIND & MOMIJI LEAVES
       const speedMult = isGust ? 4.4 : 1;
 
       for (const p of particles) {
@@ -253,12 +171,7 @@ export default function GuidingWindCanvas() {
             p.size
           );
           ctx.quadraticCurveTo(0, p.size * 0.5, -p.size * 0.4, p.size);
-          ctx.quadraticCurveTo(
-            -p.size * 0.85,
-            -p.size * 0.3,
-            0,
-            -p.size
-          );
+          ctx.quadraticCurveTo(-p.size * 0.85, -p.size * 0.3, 0, -p.size);
           ctx.closePath();
           ctx.fill();
         }

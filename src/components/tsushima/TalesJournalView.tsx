@@ -9,11 +9,9 @@ import {
   type IslandRegion,
 } from "@/lib/projects";
 import { useTsushima } from "./TsushimaContext";
-import { BatmanCaseFilesView } from "@/components/batman/BatmanSectionViews";
-import { AxiomSystemsIndexView } from "@/components/axiom/AxiomSectionViews";
 
 export default function TalesJournalView() {
-  const { realm, playTaikoDrum, playKatanaSlash, summonGuidingWind } = useTsushima();
+  const { playTaikoDrum, playKatanaSlash, summonGuidingWind } = useTsushima();
 
   const [selectedCategory, setSelectedCategory] = useState<TaleCategory | "all">("all");
   const [selectedRegion, setSelectedRegion] = useState<IslandRegion | "all">("all");
@@ -31,14 +29,6 @@ export default function TalesJournalView() {
 
   const trackedProject =
     allProjects.find((p) => p.slug === trackedSlug) || allProjects[0];
-
-  if (realm === "axiom") {
-    return <AxiomSystemsIndexView />;
-  }
-
-  if (realm === "batman") {
-    return <BatmanCaseFilesView />;
-  }
 
   return (
     <div>

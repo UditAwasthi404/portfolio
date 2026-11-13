@@ -1,20 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { type EnrichedProject } from "@/lib/projects";
 import { useTsushima } from "./TsushimaContext";
-
-const BatmanProjectDetail = dynamic(
-  () => import("@/components/batman/BatmanProjectDetail"),
-  { ssr: false }
-);
-
-const AxiomProjectDetail = dynamic(
-  () => import("@/components/axiom/AxiomProjectDetail"),
-  { ssr: false }
-);
 
 interface TaleScrollDetailProps {
   project: EnrichedProject;
@@ -28,7 +17,6 @@ export default function TaleScrollDetail({
   next,
 }: TaleScrollDetailProps) {
   const {
-    realm,
     playTaikoDrum,
     playKatanaSlash,
     summonGuidingWind,
@@ -47,14 +35,6 @@ export default function TaleScrollDetail({
     }, 1850);
     return () => clearTimeout(timer);
   }, [project.slug]);
-
-  if (realm === "axiom") {
-    return <AxiomProjectDetail project={project} />;
-  }
-
-  if (realm === "batman") {
-    return <BatmanProjectDetail project={project} />;
-  }
 
   const toggleObjective = (idx: number) => {
     playKatanaSlash();

@@ -4,7 +4,6 @@ import { TsushimaProvider } from "@/components/tsushima/TsushimaContext";
 import GuidingWindCanvas from "@/components/tsushima/GuidingWindCanvas";
 import TsushimaNavbar from "@/components/tsushima/TsushimaNavbar";
 import TsushimaFooter from "@/components/tsushima/TsushimaFooter";
-import ThemeToggle from "@/components/site/ThemeToggle";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
     template: `%s · ${siteConfig.name} — Ghost of Tsushima`,
   },
   description:
-    "CSE student at PSIT Kanpur, class of 2029. Building full-stack, real-time and AI agent systems — Zynon, AgentOS, LiveScope, Kairos, TinyRedis, and more across Axiom, Tsushima, and Batman themes.",
+    "CSE student at PSIT Kanpur, class of 2029. Building full-stack, real-time and AI agent systems — Zynon, AgentOS, LiveScope, Kairos, TinyRedis, and more in a Ghost of Tsushima chronicle.",
 };
 
 export default function RootLayout({
@@ -42,7 +41,6 @@ export default function RootLayout({
           <TsushimaNavbar />
           <main className="got-main">{children}</main>
           <TsushimaFooter />
-          <ThemeToggle />
         </TsushimaProvider>
       </body>
     </html>
