@@ -26,15 +26,15 @@ export default function ThemeToggle({ compact = false }: { compact?: boolean }) 
             : "rgba(226,184,87,0.45)",
         background:
           theme === "victorian"
-            ? "rgba(18,16,14,0.88)"
+            ? "rgba(255,248,239,0.92)"
             : "rgba(7,7,9,0.88)",
-        color: theme === "victorian" ? "#e8dfd0" : "#ece5d5",
+        color: theme === "victorian" ? "#1e1914" : "#ece5d5",
       }}
     >
       <span
         className="h-2 w-2 rounded-full"
         style={{
-          background: theme === "victorian" ? "#b08d57" : "#c82829",
+          background: theme === "victorian" ? "#c4623a" : "#c82829",
         }}
       />
       {!compact ? (

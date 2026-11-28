@@ -40,8 +40,7 @@ export default function CabinetView() {
           </div>
 
           <div
-            className="mb-16 border p-8"
-            style={{ borderColor: "var(--color-rule)", background: "rgba(26,23,20,0.65)" }}
+            className="vic-plate mb-16 p-8"
           >
             <p className="vic-eyebrow">{active.tier}</p>
             <h2

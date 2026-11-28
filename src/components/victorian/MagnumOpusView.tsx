@@ -27,12 +27,7 @@ export default function MagnumOpusView() {
               >
                 <div className={index % 2 === 1 ? "lg:order-2" : undefined}>
                   <div
-                    className="flex min-h-[240px] items-end border p-6"
-                    style={{
-                      borderColor: "var(--color-rule)",
-                      background:
-                        "linear-gradient(160deg, rgba(110,31,36,0.25), rgba(18,16,14,0.9))",
-                    }}
+                    className="vic-plate flex min-h-[240px] items-end p-6"
                   >
                     <div>
                       <span className="vic-pill mb-3 inline-block">

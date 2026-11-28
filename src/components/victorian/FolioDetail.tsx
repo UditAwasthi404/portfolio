@@ -111,8 +111,7 @@ export default function FolioDetail({
 
           <aside className="space-y-8 lg:sticky lg:top-28 lg:self-start">
             <div
-              className="border p-6"
-              style={{ borderColor: "var(--color-rule)", background: "rgba(26,23,20,0.65)" }}
+              className="vic-plate p-6"
             >
               <p className="vic-eyebrow">Medal</p>
               <h3

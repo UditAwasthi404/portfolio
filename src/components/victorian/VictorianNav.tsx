@@ -32,7 +32,7 @@ export default function VictorianNav() {
     <header
       className="sticky top-0 z-50 border-b backdrop-blur-md"
       style={{
-        background: "rgba(18, 16, 14, 0.9)",
+        background: "rgba(243, 234, 220, 0.82)",
         borderColor: "var(--color-rule)",
       }}
     >
@@ -48,7 +48,7 @@ export default function VictorianNav() {
             className="text-[0.65rem] uppercase tracking-[0.28em] text-[var(--color-mute)]"
             style={{ fontFamily: "var(--font-small)" }}
           >
-            Victorian Estate · Portfolio
+            Illustrated Folio
           </span>
         </Link>
 

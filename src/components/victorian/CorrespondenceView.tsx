@@ -58,11 +58,7 @@ export default function CorrespondenceView() {
                   onChange={(e) => setMessage(e.target.value)}
                   rows={6}
                   required
-                  className="w-full border bg-transparent px-3 py-3 text-[var(--color-parchment)] outline-none"
-                  style={{
-                    borderColor: "var(--color-rule)",
-                    fontFamily: "var(--font-serif)",
-                  }}
+                  className="vic-field"
                   placeholder="Your letter…"
                 />
               </div>
@@ -132,11 +128,7 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full border bg-transparent px-3 py-3 text-[var(--color-parchment)] outline-none"
-        style={{
-          borderColor: "var(--color-rule)",
-          fontFamily: "var(--font-serif)",
-        }}
+        className="vic-field"
       />
     </div>
   );

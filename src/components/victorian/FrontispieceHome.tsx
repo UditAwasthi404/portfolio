@@ -5,6 +5,7 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { allProjects, getFeaturedProjects } from "@/lib/projects";
 import { philosophy, timeline } from "@/lib/content";
+import IllustratedPlate from "@/components/victorian/IllustratedPlate";
 
 export default function FrontispieceHome() {
   const featured = getFeaturedProjects().slice(0, 5);
@@ -13,38 +14,30 @@ export default function FrontispieceHome() {
   return (
     <div>
       <section
-        className="relative flex min-h-[92dvh] items-center overflow-hidden border-b"
+        className="relative overflow-hidden border-b"
         style={{ borderColor: "var(--color-rule)" }}
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 70% 60% at 70% 40%, rgba(110,31,36,0.28), transparent 60%), radial-gradient(ellipse 50% 50% at 20% 80%, rgba(176,141,87,0.12), transparent 55%), linear-gradient(135deg, #1a1511 0%, #0f0d0b 55%, #1c1210 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-0 opacity-[0.14]"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(176,141,87,0.08) 28px), repeating-linear-gradient(90deg, transparent, transparent 27px, rgba(176,141,87,0.05) 28px)",
-          }}
-        />
-
-        <div className="vic-container relative z-[2] py-24">
-          <p className="vic-eyebrow vic-fade-up">Estate Archives · {allProjects.length} Folios</p>
-          <h1 className="vic-title-xl vic-fade-up mb-5">{siteConfig.name}</h1>
-          <p className="vic-lead vic-fade-up-delay mb-10">
-            {siteConfig.summary} Catalogued as a Victorian estate of systems,
-            agents, and full-stack instruments.
-          </p>
-          <div className="vic-fade-up-delay flex flex-wrap gap-3">
-            <Link href="/tales" className="vic-btn vic-btn--solid">
-              Enter the Folios
-            </Link>
-            <Link href="/council" className="vic-btn">
-              Correspondence
-            </Link>
+        <div className="vic-container relative z-[2] grid items-center gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+          <div>
+            <p className="vic-eyebrow vic-fade-up">
+              Illustrated Folio · {allProjects.length} plates
+            </p>
+            <h1 className="vic-title-xl vic-fade-up mb-5">{siteConfig.name}</h1>
+            <p className="vic-lead vic-fade-up-delay mb-10">
+              {siteConfig.summary} Drawn as an illustrated folio of systems,
+              agents, and full-stack instruments.
+            </p>
+            <div className="vic-fade-up-delay flex flex-wrap gap-3">
+              <Link href="/tales" className="vic-btn vic-btn--solid">
+                Enter the Folios
+              </Link>
+              <Link href="/council" className="vic-btn">
+                Correspondence
+              </Link>
+            </div>
+          </div>
+          <div className="vic-fade-up-delay">
+            <IllustratedPlate />
           </div>
         </div>
       </section>

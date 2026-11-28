@@ -29,6 +29,7 @@ export default function ThemeShell({ children }: { children: React.ReactNode }) 
 
   return (
     <VictorianProvider>
+      <div className="victorian-wash" aria-hidden="true" />
       <div className="victorian-grain" aria-hidden="true" />
       <div className="victorian-vignette" aria-hidden="true" />
       <VictorianNav />

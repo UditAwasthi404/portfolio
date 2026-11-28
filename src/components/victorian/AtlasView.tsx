@@ -62,12 +62,7 @@ export default function AtlasView() {
 
           <div className="grid gap-10 lg:grid-cols-[1.3fr_0.9fr]">
             <div
-              className="relative min-h-[420px] border"
-              style={{
-                borderColor: "var(--color-rule)",
-                background:
-                  "radial-gradient(ellipse at center, rgba(176,141,87,0.08), transparent 60%), #171410",
-              }}
+              className="vic-map relative min-h-[420px]"
             >
               {markers.map((p) => (
                 <button
@@ -86,7 +81,7 @@ export default function AtlasView() {
                     borderColor: "var(--color-vellum)",
                     boxShadow:
                       selected.slug === p.slug
-                        ? "0 0 0 4px rgba(110,31,36,0.35)"
+                        ? "0 0 0 4px rgba(196,98,58,0.28)"
                         : "none",
                   }}
                 />
@@ -100,8 +95,7 @@ export default function AtlasView() {
             </div>
 
             <div
-              className="border p-6"
-              style={{ borderColor: "var(--color-rule)", background: "rgba(26,23,20,0.7)" }}
+              className="vic-plate p-6"
             >
               <span className="vic-pill mb-3 inline-block">
                 {selected.folioClassLabel}

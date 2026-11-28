@@ -92,7 +92,7 @@ export default function VictorianFooter() {
           <p>
             © {new Date().getFullYear()} {siteConfig.name}
           </p>
-          <p>Printed for private circulation · Estate Archives</p>
+          <p>Drawn as an illustrated folio</p>
         </div>
       </div>
     </footer>

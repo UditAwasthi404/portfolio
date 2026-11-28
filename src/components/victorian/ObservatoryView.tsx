@@ -39,8 +39,7 @@ export default function ObservatoryView() {
 
           <div className="grid gap-8 lg:grid-cols-2">
             <div
-              className="border p-6"
-              style={{ borderColor: "var(--color-rule)", background: "rgba(26,23,20,0.65)" }}
+              className="vic-plate p-6"
             >
               <p className="vic-eyebrow">GitHub</p>
               <h2
@@ -89,8 +88,7 @@ export default function ObservatoryView() {
             </div>
 
             <div
-              className="border p-6"
-              style={{ borderColor: "var(--color-rule)", background: "rgba(26,23,20,0.65)" }}
+              className="vic-plate p-6"
             >
               <p className="vic-eyebrow">LeetCode</p>
               <h2

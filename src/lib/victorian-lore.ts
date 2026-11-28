@@ -23,7 +23,7 @@ export const disciplines: Discipline[] = [
     counterTarget: "Latency, memory leaks, and fragile foundations",
     philosophy:
       "Before any interface or agent can stand, the wire protocol, storage engine, and security gatehouse must be forged without compromise.",
-    accent: "#b08d57",
+    accent: "#c4623a",
     techniques: [
       {
         name: "Protocol Craft",
@@ -112,7 +112,7 @@ export const disciplines: Discipline[] = [
     counterTarget: "Hallucination, opaque rankings, and ungrounded automation",
     philosophy:
       "Intelligence must cite evidence. Agents act under policy. Rankings explain themselves.",
-    accent: "#c9a66b",
+    accent: "#5f7d62",
     techniques: [
       {
         name: "Grounded Recall",
