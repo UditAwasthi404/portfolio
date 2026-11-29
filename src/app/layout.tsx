@@ -1,46 +1,33 @@
-import type { Metadata } from "next";
-import { siteConfig } from "@/lib/config";
-import { ThemeProvider } from "@/components/theme/ThemeProvider";
-import ThemeShell from "@/components/theme/ThemeShell";
+import type { Metadata, Viewport } from "next";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", weight: ["400", "600"] });
+
 export const metadata: Metadata = {
-  title: {
-    default: `${siteConfig.name} — Portfolio`,
-    template: `%s · ${siteConfig.name}`,
+  metadataBase: new URL("https://portfolio-1vt8.vercel.app"),
+  title: "Udit Awasthi — I build stuff | SYSTEM//BOOT",
+  description:
+    "Udit Awasthi, full-stack builder from Kanpur. Scroll to boot a 3D processor: every module is a project, from AI agents and RAG to Kafka observability and a Redis clone in Rust.",
+  openGraph: {
+    title: "Udit Awasthi — SYSTEM//BOOT",
+    description: "A portfolio you boot like a machine. Scroll to assemble the core.",
+    type: "website",
   },
-  description: `${siteConfig.role}. ${siteConfig.summary}`,
+  twitter: { card: "summary_large_image", title: "Udit Awasthi — SYSTEM//BOOT" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: "#05060a",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("portfolio-theme");if(t==="tsushima"){document.documentElement.classList.add("theme-tsushima");document.documentElement.dataset.theme="tsushima";}else{document.documentElement.classList.add("theme-victorian");document.documentElement.dataset.theme="victorian";}}catch(e){}})();`,
-          }}
-        />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,620&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Noto+Serif+JP:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body>
-        <ThemeProvider>
-          <ThemeShell>{children}</ThemeShell>
-        </ThemeProvider>
-      </body>
+    <html lang="en" className={`${display.variable} ${mono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

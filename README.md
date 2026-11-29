@@ -1,52 +1,25 @@
-# Udit Awasthi — Portfolio
+# SYSTEM//BOOT — Udit Awasthi's portfolio
 
-Personal portfolio with two visual themes:
+A portfolio you boot like a machine. Scroll and thousands of silicon cells fly in and lock
+into a procedural 3D processor. Every module docked on the chip is a project; each chapter
+powers one up, lights its bus traces and flies the camera to it. The finale fires a beam
+out of the core.
 
-- **Victorian** (default) — estate archive of folios, atlas, and correspondence
-- **Ghost of Tsushima** — island chronicle with guiding wind and Kurosawa mode
-
-Press **`T`** or use the floating theme toggle to switch. Preference is saved in localStorage.
-
-## Tech Stack
-
-- Next.js 16 (App Router)
-- TypeScript
-- Tailwind CSS v4
-- React Three Fiber / Three.js (Tsushima sanctuary)
-- Lucide React
-- MDX Content
-
-## Rooms (same routes in both themes)
-
-| Route | Victorian | Tsushima |
-|-------|-----------|----------|
-| `/` | Frontispiece | Sanctuary |
-| `/tales` | Folios | Journal |
-| `/mythic` | Magnum Opus | Mythic |
-| `/map` | Atlas | Map |
-| `/techniques` | Disciplines | Techniques |
-| `/gear` | Cabinet | Gear |
-| `/shrines` | Observatory | Shrines |
-| `/chronicles` | Annals | Clan |
-| `/council` | Correspondence | Council |
-
-## Getting Started
+- Next.js 16 (App Router, static), three.js via react-three-fiber, postprocessing bloom
+- GSAP ScrollTrigger + Lenis smooth scroll drive one shared `rig.stage` value
+- 100% procedural geometry and shaders: zero 3D model or texture downloads
+- The 3D bundle is lazy-loaded after the intro (or the first interaction)
+- Lite mode for phones / low-power devices (fewer cells, no bloom, lower DPR), `?lite` to force
+- `prefers-reduced-motion`: no smooth scroll, no camera easing, frozen shader time
+- No WebGL: static SVG chip fallback; all content is server-rendered HTML
+- Soundtrack: procedurally generated ambient loop (`public/audio/core-ambient.mp3`), off by default,
+  only downloaded when switched on
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Edit content in `src/lib/site.ts`.
 
-## Content
-
-- Identity: `src/lib/config.ts`
-- Timeline & skills: `src/lib/content.ts`
-- Projects: `content/projects.json` + `src/lib/projects.ts`
-- Victorian lore: `src/lib/victorian-lore.ts`
-- Tsushima lore: `src/lib/tsushima-lore.ts`
-
-## Deploy
-
-Vercel-ready. Import this GitLab repository and deploy with the Next.js preset.
+The previous paper-folio / Victorian / Tsushima site lives at tag `v1-folio` (commit 879fecb).

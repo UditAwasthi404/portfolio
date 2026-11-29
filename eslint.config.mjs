@@ -10,6 +10,11 @@ const eslintConfig = defineConfig([
       "@next/next/no-page-custom-font": "off",
     },
   },
+  {
+    // react-three-fiber mutates three.js objects every frame by design.
+    files: ["src/components/scene/**/*.tsx"],
+    rules: { "react-hooks/immutability": "off" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
