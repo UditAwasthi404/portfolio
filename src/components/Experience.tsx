@@ -59,13 +59,14 @@ export default function Experience({ children }: { children: ReactNode }) {
         setScene(() => m.default);
       });
     };
-    // Intro owns the first ~1.6s (2.6s on phones). Interaction starts it sooner.
+    // The intro owns the first seconds: ~2.2s on desktop, ~5s on phones (where the
+    // first touch or scroll starts it sooner). Keeps the main thread free for LCP.
     const timer = window.setTimeout(() => {
       const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: object) => number })
         .requestIdleCallback;
       if (ric) ric(start, { timeout: 1200 });
       else start();
-    }, mobile ? 2600 : 1600);
+    }, lite ? 5000 : 2200);
     const kick = () => start();
     const evs = ["pointerdown", "wheel", "touchstart", "keydown"] as const;
     evs.forEach((e) => window.addEventListener(e, kick, { passive: true, once: true }));
@@ -134,11 +135,10 @@ export default function Experience({ children }: { children: ReactNode }) {
           reveals.push(
             gsap.fromTo(
               kids,
-              { y: 40, autoAlpha: 0, filter: "blur(6px)" },
+              { y: 40, autoAlpha: 0 },
               {
                 y: 0,
                 autoAlpha: 1,
-                filter: "blur(0px)",
                 duration: 0.9,
                 ease: "power3.out",
                 stagger: 0.06,
