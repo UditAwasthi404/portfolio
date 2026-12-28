@@ -24,34 +24,42 @@ export default function ProjectGrid({
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap gap-2">
-        {projectFilters.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className="filter-chip shrink-0"
-            data-active={filter === item.id}
-            aria-pressed={filter === item.id}
-            onClick={() => setFilter(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
+      <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-hairline)] pb-3">
+        <div className="flex flex-wrap items-center">
+          {projectFilters.map((item) => {
+            const active = filter === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className="filter-chip shrink-0"
+                data-active={active}
+                aria-pressed={active}
+                onClick={() => setFilter(item.id)}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+        <span className="font-mono text-[0.68rem] text-[var(--color-faint)]">
+          {visible.length} {visible.length === 1 ? "entry" : "entries"}
+        </span>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
-          {visible.map((project) => (
+          {visible.map((project, idx) => (
             <motion.div
               key={project.slug}
               className="h-full"
               layout={!reduce}
-              initial={reduce ? false : { opacity: 0, y: 8 }}
+              initial={reduce ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? undefined : { opacity: 0, y: 6 }}
-              transition={{ duration: 0.22 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             >
-              <ProjectCard project={project} />
+              <ProjectCard project={project} index={idx} />
             </motion.div>
           ))}
         </AnimatePresence>

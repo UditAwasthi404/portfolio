@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
 import { siteConfig } from "@/lib/config";
 
 export default function CopyEmail({
@@ -25,11 +24,10 @@ export default function CopyEmail({
     <button
       type="button"
       onClick={copy}
-      className={compact ? "icon-btn" : "btn"}
+      className={compact ? "icon-btn" : "editorial-link cursor-pointer bg-transparent border-x-0 border-t-0"}
       aria-label={copied ? "Email copied" : "Copy email address"}
     >
-      {copied ? <Check size={15} /> : <Copy size={15} />}
-      {compact ? null : copied ? "Copied" : "Copy email"}
+      {copied ? "Copied" : compact ? "Copy" : "Copy email"}
     </button>
   );
 }

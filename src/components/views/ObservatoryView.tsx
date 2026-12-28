@@ -109,8 +109,8 @@ export default function ObservatoryView() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-white/[0.03] p-3">
-      <p className="font-mono text-lg text-[var(--color-text)]">{value}</p>
+    <div className="border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-3">
+      <p className="font-mono text-lg text-[var(--color-blueprint)]">{value}</p>
       <p className="text-xs text-[var(--color-faint)]">{label}</p>
     </div>
   );

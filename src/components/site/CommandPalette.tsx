@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
 import { siteRoutes } from "@/lib/nav";
 
 export type PaletteItem = {
@@ -80,19 +79,21 @@ export default function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-start justify-center bg-black/50 px-4 pt-[12vh] backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-start justify-center bg-[#162947]/35 px-4 pt-[12vh] backdrop-blur-[2px]"
       onClick={close}
       role="presentation"
     >
       <div
-        className="glass w-full max-w-xl overflow-hidden rounded-2xl shadow-[0_0_0_1px_var(--color-hairline)]"
+        className="plate-frame w-full max-w-xl overflow-hidden bg-[var(--color-surface)] shadow-[0_24px_60px_rgba(14,40,80,0.18)]"
         onClick={(event) => event.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
       >
         <div className="flex items-center gap-3 border-b border-[var(--color-hairline)] px-4 py-3">
-          <Search size={16} className="text-[var(--color-faint)]" />
+          <span className="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-[var(--color-blueprint)]">
+            Index
+          </span>
           <input
             autoFocus
             value={query}
@@ -100,12 +101,12 @@ export default function CommandPalette({
               setQuery(event.target.value);
               setActive(0);
             }}
-            placeholder="Jump to a page or project"
+            placeholder="Jump to a page or project…"
             className="w-full bg-transparent text-sm text-[var(--color-text)] outline-none placeholder:text-[var(--color-faint)]"
           />
           <span className="kbd">esc</span>
         </div>
-        <ul className="max-h-[50vh] overflow-y-auto p-2">
+        <ul className="max-h-[50vh] overflow-y-auto p-1.5">
           {filtered.length === 0 ? (
             <li className="px-3 py-6 text-center text-sm text-[var(--color-muted)]">
               Nothing matches that.
@@ -120,10 +121,10 @@ export default function CommandPalette({
                     router.push(item.href);
                     close();
                   }}
-                  className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left"
+                  className="flex w-full cursor-pointer items-center justify-between px-3 py-2.5 text-left transition-colors"
                   style={{
                     background:
-                      index === active ? "rgba(255,255,255,0.06)" : "transparent",
+                      index === active ? "rgba(22,58,112,0.08)" : "transparent",
                   }}
                 >
                   <span>
@@ -134,7 +135,7 @@ export default function CommandPalette({
                       {item.hint}
                     </span>
                   </span>
-                  <span className="font-mono text-[0.68rem] uppercase tracking-wider text-[var(--color-faint)]">
+                  <span className="font-mono text-[0.64rem] uppercase tracking-wider text-[var(--color-blueprint)]">
                     {item.group}
                   </span>
                 </button>

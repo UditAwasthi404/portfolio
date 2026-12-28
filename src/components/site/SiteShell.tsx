@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { allProjects } from "@/lib/projects";
 import { getWritingDocs } from "@/lib/mdx";
+import AmbientBackdrop from "./AmbientBackdrop";
 import SiteNav from "./SiteNav";
 import SiteFooter from "./SiteFooter";
 
@@ -25,7 +26,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
       <a className="skip-link" href="#content">
         Skip to content
       </a>
-      <div className="site-spotlight" aria-hidden="true" />
+      <AmbientBackdrop />
       <SiteNav extraItems={extraItems} />
       <main id="content" className="site-main">
         {children}
