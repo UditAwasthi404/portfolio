@@ -1,14 +1,11 @@
-"use client";
+import type { Metadata } from "next";
+import ContactView from "@/components/views/ContactView";
 
-import ThemeGate from "@/components/theme/ThemeGate";
-import CorrespondenceView from "@/components/victorian/CorrespondenceView";
-import WarCouncilView from "@/components/tsushima/WarCouncilView";
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Email Udit Awasthi for internships, junior roles, or collaborations.",
+};
 
 export default function ContactPage() {
-  return (
-    <ThemeGate
-      victorian={<CorrespondenceView />}
-      tsushima={<WarCouncilView />}
-    />
-  );
+  return <ContactView />;
 }

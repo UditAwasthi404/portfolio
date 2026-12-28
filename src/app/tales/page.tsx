@@ -1,11 +1,5 @@
-"use client";
+import WorkPage from "../work/page";
 
-import ThemeGate from "@/components/theme/ThemeGate";
-import FolioIndex from "@/components/victorian/FolioIndex";
-import TalesJournalView from "@/components/tsushima/TalesJournalView";
+export { metadata } from "../work/page";
 
-export default function TalesPage() {
-  return (
-    <ThemeGate victorian={<FolioIndex />} tsushima={<TalesJournalView />} />
-  );
-}
+export default WorkPage;

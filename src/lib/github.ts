@@ -67,10 +67,10 @@ export async function fetchContributions(): Promise<GitHubContribution[]> {
       `https://github-contributions-api.jogruber.de/v4/${username}?y=last`,
       { next: { revalidate: CACHE_TTL } }
     );
-    if (!res.ok) return generateMockContributions();
+    if (!res.ok) return [];
     const data = await res.json();
     if (!data.contributions || !Array.isArray(data.contributions)) {
-      return generateMockContributions();
+      return [];
     }
     return data.contributions.map(
       (c: { date: string; count: number; level: number }) => ({
@@ -80,24 +80,8 @@ export async function fetchContributions(): Promise<GitHubContribution[]> {
       })
     );
   } catch {
-    return generateMockContributions();
+    return [];
   }
-}
-
-function generateMockContributions(): GitHubContribution[] {
-  const contributions: GitHubContribution[] = [];
-  const today = new Date();
-  for (let i = 364; i >= 0; i--) {
-    const date = new Date(today);
-    date.setDate(date.getDate() - i);
-    const count = Math.floor(Math.random() * 8);
-    contributions.push({
-      date: date.toISOString().split("T")[0],
-      count,
-      level: (count === 0 ? 0 : count <= 2 ? 1 : count <= 4 ? 2 : count <= 6 ? 3 : 4) as 0 | 1 | 2 | 3 | 4,
-    });
-  }
-  return contributions;
 }
 
 export function getLanguageStats(repos: GitHubRepo[]): { language: string; count: number; percentage: number }[] {

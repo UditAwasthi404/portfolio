@@ -2,45 +2,48 @@ import type { MDXComponents } from "mdx/types";
 
 const components: MDXComponents = {
   h1: ({ children }) => (
-    <h1 className="font-serif text-3xl text-ink mb-4 tracking-tight">
+    <h1 className="mb-4 text-3xl tracking-tight text-[var(--color-text)]">
       {children}
     </h1>
   ),
   h2: ({ children }) => (
-    <h2 className="font-serif text-2xl text-ink mb-3 mt-8 tracking-tight">
+    <h2 className="mb-3 mt-8 text-2xl tracking-tight text-[var(--color-text)]">
       {children}
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 className="font-serif text-xl text-ink-light mb-2 mt-6">{children}</h3>
+    <h3 className="mb-2 mt-6 text-xl text-[var(--color-text)]">{children}</h3>
   ),
   p: ({ children }) => (
-    <p className="text-sm text-ink-light leading-relaxed mb-4">{children}</p>
+    <p className="mb-4 text-[0.98rem] leading-7 text-[var(--color-muted)]">
+      {children}
+    </p>
   ),
   ul: ({ children }) => (
-    <ul className="space-y-1.5 mb-4 ml-4">{children}</ul>
+    <ul className="mb-4 list-disc space-y-1.5 pl-5 text-[var(--color-muted)]">
+      {children}
+    </ul>
   ),
   ol: ({ children }) => (
-    <ol className="space-y-1.5 mb-4 ml-4 list-decimal">{children}</ol>
+    <ol className="mb-4 list-decimal space-y-1.5 pl-5 text-[0.98rem] leading-7 text-[var(--color-muted)]">
+      {children}
+    </ol>
   ),
   li: ({ children }) => (
-    <li className="text-sm text-ink-light leading-relaxed flex items-start gap-2">
-      <span className="w-1 h-1 rounded-full bg-ink-faint mt-2 shrink-0" />
-      <span>{children}</span>
-    </li>
+    <li className="text-[0.98rem] leading-7 text-[var(--color-muted)]">{children}</li>
   ),
   blockquote: ({ children }) => (
-    <blockquote className="border-l-2 border-accent-gold/30 pl-4 my-6 italic text-ink-muted">
+    <blockquote className="my-6 border-l border-[var(--color-hairline-strong)] pl-4 text-[var(--color-muted)]">
       {children}
     </blockquote>
   ),
   code: ({ children }) => (
-    <code className="font-mono text-xs bg-ink/[0.04] px-1.5 py-0.5 rounded text-ink-light">
+    <code className="rounded bg-white/[0.04] px-1.5 py-0.5 font-mono text-[0.8rem] text-[var(--color-text)]">
       {children}
     </code>
   ),
   pre: ({ children }) => (
-    <pre className="font-mono text-xs bg-ink/[0.04] p-4 rounded-lg overflow-x-auto mb-4">
+    <pre className="mb-4 overflow-x-auto rounded-xl bg-white/[0.04] p-4 font-mono text-[0.8rem]">
       {children}
     </pre>
   ),
@@ -49,14 +52,16 @@ const components: MDXComponents = {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-accent-warm hover:text-accent-gold transition-colors underline underline-offset-2"
+      className="text-[var(--color-text)] underline decoration-white/20 underline-offset-4"
     >
       {children}
     </a>
   ),
-  hr: () => <div className="w-12 h-px bg-accent-gold/40 my-8" />,
+  hr: () => <div className="my-8 h-px w-12 bg-[var(--color-hairline-strong)]" />,
 };
 
 export function useMDXComponents(): MDXComponents {
   return components;
 }
+
+export default components;
