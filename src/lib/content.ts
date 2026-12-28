@@ -31,23 +31,23 @@ export const timeline: TimelineEntry[] = [
   },
   {
     year: "2025",
-    title: "Border Intruder Alert System",
+    title: "Border Intruder Alert",
     description:
-      "Built a computer vision powered surveillance system using YOLO for real-time intrusion detection and monitoring. The project became a TechExpo finalist.",
+      "Built a 3D border-defense simulation with a control-room HUD, threat detection, and response commands. TechExpo and ProTech finalist.",
     type: "career",
   },
   {
     year: "2025",
     title: "Pylotix",
     description:
-      "Developed an AI-powered learning platform focused on improving educational experiences through intelligent tools and personalized learning workflows.",
+      "Built a desktop skill tracker with Electron, React, and Vite — courses, roadmaps, quizzes, and a command-center dashboard.",
     type: "career",
   },
   {
     year: "2025",
     title: "B.Tech · PSIT Kanpur",
     description:
-      "CSE student at Pranveer Singh Institute of Technology (PSIT), Kanpur — class of 2029. CGPA 8.9/10, currently in Semester 3.",
+      "Second-year Computer Science student at PSIT Kanpur, class of 2029. CGPA 8.9.",
     type: "education",
   },
   {
@@ -59,9 +59,9 @@ export const timeline: TimelineEntry[] = [
   },
   {
     year: "2026",
-    title: "AgentOS",
+    title: "DeadLettersBot",
     description:
-      "Building a self-hosted AI agent runtime with WebSocket turn gateways, scoped memory, human approvals, and Docker-backed browser tools.",
+      "Building a self-hosted multi-bot AI agent runtime and desktop app with PC control, Docker-backed browser VMs, and human-in-the-loop approvals.",
     type: "career",
   },
   {

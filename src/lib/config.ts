@@ -1,7 +1,11 @@
 export const siteConfig = {
   name: "Udit Awasthi",
-  role: "CSE student at PSIT Kanpur, class of 2029",
-  summary: "Building full-stack, real-time and AI agent systems.",
+  shortName: "Udit",
+  role: "Full-stack & AI systems builder",
+  headline: "Full-stack & AI systems builder — pixels, APIs, and models.",
+  summary:
+    "Second-year B.Tech Computer Science student at PSIT Kanpur ('29, CGPA 8.9). I build across TypeScript, React/Next.js, React Native/Expo, NestJS, Python/FastAPI, Rust, and AI/ML.",
+  availability: "Open to paid internships and remote junior engineering roles.",
   email: "uditawasthi19jan@gmail.com",
   github: {
     url: "https://github.com/UditAwasthi404",
@@ -13,6 +17,10 @@ export const siteConfig = {
   },
   linkedin: {
     url: "https://www.linkedin.com/in/udit-awasthi-2b546a380",
+  },
+  githubWorld: {
+    url: "https://uditawasthi404.github.io/UditAwasthi404/",
+    label: "3D GitHub World",
   },
   instagram: {
     url: "https://www.instagram.com/_udit_awasthi_/",
@@ -29,9 +37,10 @@ export const siteConfig = {
   resumeUrl: "updating soon",
   education: {
     school: "Pranveer Singh Institute of Technology (PSIT), Kanpur",
-    degree: "B.Tech, Computer Science Engineering",
-    cgpa: "8.9/10",
+    shortSchool: "PSIT Kanpur",
+    degree: "B.Tech, Computer Science",
+    cgpa: "8.9",
     expected: "2029",
-    status: "Currently in Semester 3",
+    year: "Second year",
   },
-};
+} as const;

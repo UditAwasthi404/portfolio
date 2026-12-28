@@ -1,8 +1,35 @@
 import data from "../../content/projects.json";
-import legacyMeta from "../../content/legacy-meta.json";
 import extraProjectsJson from "../../content/extra-projects.json";
 
-export type BasePortfolioProject = (typeof data.projects)[number] & {
+export type ProjectCategory =
+  | "ai-agents"
+  | "observability"
+  | "systems"
+  | "productivity"
+  | "social-platform"
+  | "computer-vision"
+  | "machine-learning"
+  | "visualization"
+  | "edtech"
+  | "gaming"
+  | "hackathon"
+  | "infrastructure"
+  | "desktop-app"
+  | "web-app"
+  | "backend"
+  | "developer-tools"
+  | "portfolio"
+  | "ai-coaching";
+
+export type FilterId =
+  | "all"
+  | "ai"
+  | "systems"
+  | "fullstack"
+  | "mobile"
+  | "ml";
+
+export interface PortfolioProject {
   slug: string;
   title: string;
   category: string;
@@ -16,362 +43,233 @@ export type BasePortfolioProject = (typeof data.projects)[number] & {
   architecture: string;
   highlights: string[];
   stack: string[];
-  canonicalPath: string;
-  relatedRepos: string[];
   apps: string[];
-};
-
-export type DisciplineType = "foundation" | "flow" | "craft" | "vision";
-export type FolioClass = "magnum" | "workshop" | "apprentice" | "study";
-export type EstateWing = "north" | "central" | "south";
-
-export type StanceType = "stone" | "water" | "wind" | "moon";
-export type TaleCategory = "mythic" | "sensei" | "tales" | "shrine";
-export type IslandRegion = "kamiagata" | "toyotama" | "izuhara";
-
-export interface FolioSeal {
-  name: string;
-  type: "Principal Medal" | "Workshop Medal" | "Field Medal" | "Apprentice Medal";
-  effect: string;
-}
-
-export interface TaleReward {
-  name: string;
-  japanese: string;
-  type:
-    | "Katana Kit"
-    | "Mythic Technique"
-    | "Major Charm"
-    | "Minor Charm"
-    | "Armor Dye"
-    | "Sacred Relic";
-  effect: string;
-}
-
-export interface ArchitectureLayer {
-  layer: string;
-  role: string;
-  details: string;
-}
-
-export interface EnrichedProject extends BasePortfolioProject {
-  // Victorian
-  folioTitle: string;
-  folioClass: FolioClass;
-  folioClassLabel: string;
-  wing: EstateWing;
-  wingLabel: string;
-  discipline: DisciplineType;
-  disciplineLabel: string;
-  epigraph: string;
-  seal: FolioSeal;
-  challenges: string[];
-
-  // Shared
-  locationName: string;
-  mapCoords: { x: number; y: number };
-  bookImage: string;
-  objectives: string[];
-  systemLayers: ArchitectureLayer[];
-  metrics: { label: string; value: string; sub: string }[];
   githubUrl?: string;
-
-  // Ghost of Tsushima
-  japaneseTitle: string;
-  romaji: string;
-  taleType: TaleCategory;
-  taleTypeLabel: string;
-  act: "Act I · Izuhara" | "Act II · Toyotama" | "Act III · Kamiagata";
-  region: IslandRegion;
-  stance: StanceType;
-  stanceLabel: string;
-  bannerImage: string;
-  haiku: [string, string, string];
-  reward: TaleReward;
-  combatChallenges: string[];
+  featured: boolean;
+  flagship: boolean;
+  filters: FilterId[];
 }
 
-type LegacyMeta = {
-  japaneseTitle?: string;
-  romaji?: string;
-  taleType: string;
-  taleTypeLabel?: string;
-  act?: string;
-  locationName: string;
-  region: string;
-  mapCoords: { x: number; y: number };
-  stance: string;
-  stanceLabel: string;
-  bannerImage?: string;
-  bookImage: string;
-  haiku: [string, string, string] | string[];
-  reward: {
-    name: string;
-    japanese?: string;
-    type: string;
-    effect: string;
-  };
-  objectives: string[];
-  combatChallenges: string[];
-  systemLayers: ArchitectureLayer[];
-  metrics: { label: string; value: string; sub: string }[];
-  githubUrl?: string;
+type RawProject = {
+  slug: string;
+  title: string;
+  category: string;
+  status: string;
+  year: string;
+  tagline: string;
+  description: string;
+  mission: string;
+  problem: string;
+  solution: string;
+  architecture: string;
+  highlights: string[];
+  stack: string[];
+  apps?: string[];
 };
 
-const REGION_TO_WING: Record<string, EstateWing> = {
-  kamiagata: "north",
-  toyotama: "central",
-  izuhara: "south",
+const GITHUB_URLS: Record<string, string> = {
+  agentos: "https://github.com/UditAwasthi404/DeadLettersBot",
+  livescope: "https://github.com/UditAwasthi404/LiveScope",
+  tinyredis: "https://github.com/UditAwasthi404/myRedis",
+  kairos: "https://github.com/UditAwasthi404/Kairos",
+  zynon: "https://github.com/UditAwasthi404/zynonfinal",
+  shelfsense: "https://github.com/UditAwasthi404/XYZ",
+  "feedrank-ai": "https://github.com/UditAwasthi404/FeedRankAi",
+  "border-sentinel-3d": "https://github.com/UditAwasthi404/Protech",
+  pylotix: "https://github.com/UditAwasthi404/Pylotix",
 };
 
-const STANCE_TO_DISCIPLINE: Record<string, DisciplineType> = {
-  stone: "foundation",
-  water: "flow",
-  wind: "craft",
-  moon: "vision",
-};
-
-const TALE_TO_FOLIO: Record<string, FolioClass> = {
-  mythic: "magnum",
-  sensei: "workshop",
-  tales: "apprentice",
-  shrine: "study",
-};
-
-const WING_LABEL: Record<EstateWing, string> = {
-  north: "North Wing · Principal Works",
-  central: "Central Wing · Workshop",
-  south: "South Wing · Apprentice Years",
-};
-
-const FOLIO_LABEL: Record<FolioClass, string> = {
-  magnum: "Magnum Opus",
-  workshop: "Workshop Folio",
-  apprentice: "Apprentice Folio",
-  study: "Study Note",
-};
-
-const DISCIPLINE_LABEL: Record<DisciplineType, string> = {
-  foundation: "Foundation · Systems & Infrastructure",
-  flow: "Flow · Distributed & Realtime",
-  craft: "Craft · Full-Stack & Surfaces",
-  vision: "Vision · AI & Observability",
-};
-
-const REGION_ACT: Record<
-  IslandRegion,
-  "Act I · Izuhara" | "Act II · Toyotama" | "Act III · Kamiagata"
-> = {
-  izuhara: "Act I · Izuhara",
-  toyotama: "Act II · Toyotama",
-  kamiagata: "Act III · Kamiagata",
-};
-
-const TALE_LABEL: Record<TaleCategory, string> = {
-  mythic: "Mythic Tale · 伝承",
-  sensei: "Sensei Tale · 師匠の譚",
-  tales: "Tale of Tsushima · 浮世草子",
-  shrine: "Shrine Record · 社",
-};
-
-function mapSealType(t: string): FolioSeal["type"] {
-  if (t.includes("Mythic") || t.includes("Katana") || t.includes("Armor")) {
-    return "Principal Medal";
-  }
-  if (t.includes("Major")) return "Workshop Medal";
-  if (t.includes("Minor")) return "Field Medal";
-  return "Apprentice Medal";
-}
-
-function mapRewardType(t: string): TaleReward["type"] {
-  if (t.includes("Katana")) return "Katana Kit";
-  if (t.includes("Mythic")) return "Mythic Technique";
-  if (t.includes("Major")) return "Major Charm";
-  if (t.includes("Minor")) return "Minor Charm";
-  if (t.includes("Armor")) return "Armor Dye";
-  return "Sacred Relic";
-}
-
-function victorianLocation(name: string, title: string): string {
-  return name
-    .replace(/^Citadel of /, "Hall of ")
-    .replace(/^Observatory of /, "Gallery of ")
-    .replace(/^Shrine of /, "Cabinet of ")
-    .replace(/^Dojo of /, "Study of ")
-    .replace(/Temple of /, "Annex of ")
-    .replace(/Sanctuary of /, "Library of ")
-    .replace(/Pavilion of /, "Salon of ")
-    .replace(/Watchtower/, "Observatory")
-    .replace(/Iron Forge/, "Foundry")
-    .replace(/Iron Gatehouse/, "Gatehouse")
-    .replace(/First Training Grounds/, "First Studio")
-    .replace(/Ghost/, title);
-}
-
-function softenCopy(text: string): string {
-  return text
-    .replace(/\bForge\b/g, "Build")
-    .replace(/\bstronghold\b/gi, "system")
-    .replace(/\bfortress\b/gi, "architecture")
-    .replace(/\bbattle-hardened\b/gi, "production-ready")
-    .replace(/\bGuiding Wind\b/g, "navigation")
-    .replace(/\bGhost\b/g, "engineer")
-    .replace(/\bdojo\b/gi, "studio");
-}
-
-function enrich(
-  p: BasePortfolioProject,
-  meta: LegacyMeta | undefined,
-  idx: number
-): EnrichedProject {
-  const region: IslandRegion = (meta?.region as IslandRegion) || "izuhara";
-  const stance: StanceType = (meta?.stance as StanceType) || "stone";
-  const taleType: TaleCategory = (meta?.taleType as TaleCategory) || "tales";
-
-  const resolvedWing: EstateWing = REGION_TO_WING[region] ?? "south";
-  const discipline: DisciplineType = STANCE_TO_DISCIPLINE[stance] ?? "foundation";
-  const folioClass: FolioClass = TALE_TO_FOLIO[taleType] ?? "apprentice";
-
-  const haiku = (meta?.haiku ?? [
-    "Code written in night,",
-    "Systems tempered by the wind,",
-    "Built to stand the storm.",
-  ]) as [string, string, string];
-
-  const objectives = meta?.objectives ?? p.highlights ?? [p.mission];
-  const combatChallenges = meta?.combatChallenges ?? [p.problem];
-  const systemLayers = meta?.systemLayers ?? [
-    {
-      layer: "Core Architecture",
-      role: p.stack.slice(0, 3).join(" · "),
-      details: p.architecture,
-    },
-  ];
-  const metrics = meta?.metrics ?? [
-    { label: "Year", value: p.year, sub: p.status },
-    { label: "Stack", value: `${p.stack.length} Tools`, sub: p.category },
-  ];
-
-  const reward: TaleReward = {
-    name: meta?.reward.name ?? `Scroll of ${p.title}`,
-    japanese: meta?.reward.japanese ?? "秘伝の巻",
-    type: mapRewardType(meta?.reward.type ?? "Sacred Relic"),
-    effect: meta?.reward.effect ?? p.tagline,
-  };
-
-  return {
-    ...p,
-    // Victorian
-    folioTitle: `A Treatise on ${p.title}`,
-    folioClass,
-    folioClassLabel: FOLIO_LABEL[folioClass],
-    wing: resolvedWing,
-    wingLabel: WING_LABEL[resolvedWing],
-    discipline,
-    disciplineLabel: DISCIPLINE_LABEL[discipline],
-    epigraph: haiku.join(" "),
-    seal: {
-      name: reward.name,
-      type: mapSealType(reward.type),
-      effect: softenCopy(reward.effect),
-    },
-    challenges: combatChallenges.map(softenCopy),
-
-    // Shared — Victorian softens location for estate copy; GoT keeps original via gotLocation
-    locationName: meta?.locationName ?? `Study of ${p.title}`,
-    mapCoords: meta?.mapCoords ?? {
-      x: 28 + ((idx * 9) % 50),
-      y: 20 + ((idx * 13) % 60),
-    },
-    bookImage: meta?.bookImage ?? `/${(idx % 6) + 1}.png`,
-    objectives,
-    systemLayers,
-    metrics,
-    githubUrl: meta?.githubUrl,
-
-    // GoT
-    japaneseTitle: meta?.japaneseTitle ?? "武芸 ・ 秘伝の巻",
-    romaji: meta?.romaji ?? "Bugei · Hiden no Maki",
-    taleType,
-    taleTypeLabel: meta?.taleTypeLabel ?? TALE_LABEL[taleType],
-    act: REGION_ACT[region],
-    region,
-    stance,
-    stanceLabel: meta?.stanceLabel ?? `Stone Stance · Systems Engineering`,
-    bannerImage: meta?.bannerImage ?? "/tsushima/tale-citadel.jpg",
-    haiku,
-    reward,
-    combatChallenges,
-  };
-}
-
-const extraProjects = extraProjectsJson as BasePortfolioProject[];
-
-const combinedBaseProjects: BasePortfolioProject[] = [
-  ...(data.projects as BasePortfolioProject[]),
-  ...extraProjects,
-];
-
-const metaRecord = legacyMeta as Record<string, LegacyMeta>;
-
-export const allProjects: EnrichedProject[] = combinedBaseProjects.map((p, idx) =>
-  enrich(p, metaRecord[p.slug], idx)
-);
-
-export type PortfolioProject = EnrichedProject;
-
-export const featuredSlugs = [
-  "zynon",
+const FEATURED_ORDER = [
   "agentos",
   "livescope",
-  "kairos",
   "tinyredis",
+  "kairos",
+  "zynon",
   "shelfsense",
   "feedrank-ai",
-  "uno-multiplayer",
+  "border-sentinel-3d",
+  "pylotix",
 ] as const;
 
-export function getFeaturedProjects(): EnrichedProject[] {
-  return featuredSlugs
-    .map((slug) => allProjects.find((p) => p.slug === slug))
-    .filter(Boolean) as EnrichedProject[];
+const DISPLAY: Record<
+  string,
+  Partial<Pick<PortfolioProject, "title" | "tagline" | "description" | "stack">>
+> = {
+  agentos: {
+    title: "DeadLettersBot",
+    tagline:
+      "Self-hosted multi-bot AI agent runtime and desktop app, with PC control, browser VMs, and human approvals.",
+    description:
+      "DeadLettersBot (AgentOS) is a self-hosted multi-bot AI agent runtime and Windows desktop app. It can drive the local machine, run Docker-backed browser VMs, route turns through a multi-provider Decision API, keep a fast native host lane, and stop for human-in-the-loop approvals.",
+    stack: ["TypeScript", "Electron", "Docker", "AI Agents"],
+  },
+  livescope: {
+    title: "LiveScope",
+    tagline:
+      "AI-native observability and reliability platform with a Fix Lab to observe, reproduce, fix, and verify incidents.",
+    stack: ["TypeScript", "AI", "Observability"],
+  },
+  tinyredis: {
+    title: "TinyRedis",
+    tagline:
+      "Redis-inspired in-memory database and cache built from scratch in Rust, with RESP, replication, and persistence.",
+    stack: ["Rust", "Systems", "Networking"],
+  },
+  kairos: {
+    title: "Kairos",
+    tagline:
+      "Personal memory app to capture notes, files, images, and voice, then search and ask in plain language.",
+    stack: ["TypeScript", "Expo", "React Native"],
+  },
+  zynon: {
+    title: "Zynon",
+    tagline:
+      "Full-stack social product monorepo built around communities and identity across web, mobile, and backend.",
+    stack: ["Next.js", "Expo", "NestJS", "TypeScript"],
+  },
+  shelfsense: {
+    title: "ShelfSense",
+    tagline:
+      "Real-time retail shelf auditing using YOLOv8 against planograms, with a live FastAPI dashboard.",
+    stack: ["Python", "YOLOv8", "FastAPI"],
+  },
+  "feedrank-ai": {
+    title: "FeedRankAI",
+    tagline:
+      "Recommendation engine that trains, benchmarks, and serves retrieval and ranking models with FastAPI and a React dashboard.",
+    stack: ["Python", "FastAPI", "React", "ML"],
+  },
+  "border-sentinel-3d": {
+    title: "Border Intruder Alert",
+    tagline:
+      "3D border-defense simulation with a control-room HUD, threat detection, and response commands. TechExpo and ProTech finalist.",
+    stack: ["JavaScript", "3D", "Simulation"],
+  },
+  pylotix: {
+    title: "Pylotix",
+    tagline: "Desktop skill tracker built with Electron, React, and Vite.",
+    description:
+      "Pylotix is a desktop skill tracker. You sign in, open a command-center dashboard, and work through courses, a roadmap, quizzes, docs, community, and productivity tools.",
+    stack: ["Electron", "React", "Vite"],
+  },
+};
+
+const FILTERS: Record<string, FilterId[]> = {
+  agentos: ["ai", "fullstack"],
+  livescope: ["ai", "systems"],
+  tinyredis: ["systems"],
+  kairos: ["mobile", "ai"],
+  zynon: ["fullstack", "mobile"],
+  shelfsense: ["ml"],
+  "feedrank-ai": ["ml", "ai"],
+  "border-sentinel-3d": ["systems"],
+  pylotix: ["fullstack"],
+  "uno-multiplayer": ["mobile", "systems"],
+  "pgrkam-ai": ["ai", "fullstack"],
+  "modular-auth": ["systems"],
+  vibecode: ["fullstack"],
+  "communication-coach-ai": ["ai", "fullstack"],
+  "distributed-task-queue": ["systems"],
+  "spotify-clone": [],
+  "todo-desktop": [],
+  notelyte: [],
+  skilltracker: ["fullstack"],
+  "stackoverflow-clone": ["fullstack"],
+  "yt-clone": [],
+};
+
+function inferFilters(project: RawProject): FilterId[] {
+  if (FILTERS[project.slug]) return FILTERS[project.slug];
+  const haystack = `${project.category} ${project.stack.join(" ")}`.toLowerCase();
+  const filters: FilterId[] = [];
+  if (/(ai|agent|llm|openai)/.test(haystack)) filters.push("ai");
+  if (/(rust|redis|kafka|systems|grpc)/.test(haystack)) filters.push("systems");
+  if (/(next\.js|nestjs|full-stack|social)/.test(haystack)) filters.push("fullstack");
+  if (/(expo|react native|mobile)/.test(haystack)) filters.push("mobile");
+  if (/(yolo|machine-learning|computer-vision|pytorch)/.test(haystack))
+    filters.push("ml");
+  return filters;
 }
 
-export function getMagnumProjects(): EnrichedProject[] {
-  return allProjects.filter((p) => p.folioClass === "magnum");
+function normalize(project: RawProject): PortfolioProject {
+  const display = DISPLAY[project.slug] ?? {};
+  return {
+    slug: project.slug,
+    title: display.title ?? project.title,
+    category: project.category,
+    status: project.status,
+    year: project.year,
+    tagline: display.tagline ?? project.tagline,
+    description: display.description ?? project.description,
+    mission: project.mission,
+    problem: project.problem,
+    solution: project.solution,
+    architecture: project.architecture,
+    highlights: project.highlights,
+    stack: display.stack ?? project.stack,
+    apps: project.apps ?? [],
+    githubUrl: GITHUB_URLS[project.slug],
+    featured: FEATURED_ORDER.includes(
+      project.slug as (typeof FEATURED_ORDER)[number]
+    ),
+    flagship: project.slug === "agentos",
+    filters: inferFilters(project),
+  };
 }
 
-export function getMythicProjects(): EnrichedProject[] {
-  return allProjects.filter((p) => p.taleType === "mythic");
+const combined = [
+  ...(extraProjectsJson as RawProject[]),
+  ...(data.projects as RawProject[]),
+];
+
+const seen = new Set<string>();
+const unique = combined.filter((project) => {
+  if (seen.has(project.slug)) return false;
+  seen.add(project.slug);
+  return project.slug !== "the-archive";
+});
+
+export const allProjects: PortfolioProject[] = unique
+  .map(normalize)
+  .sort((a, b) => {
+    const ai = FEATURED_ORDER.indexOf(a.slug as (typeof FEATURED_ORDER)[number]);
+    const bi = FEATURED_ORDER.indexOf(b.slug as (typeof FEATURED_ORDER)[number]);
+    if (ai === -1 && bi === -1) return a.title.localeCompare(b.title);
+    if (ai === -1) return 1;
+    if (bi === -1) return -1;
+    return ai - bi;
+  });
+
+export const featuredSlugs = FEATURED_ORDER;
+
+export const projectFilters: { id: FilterId; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "ai", label: "AI" },
+  { id: "systems", label: "Systems" },
+  { id: "fullstack", label: "Full-stack" },
+  { id: "mobile", label: "Mobile" },
+  { id: "ml", label: "ML" },
+];
+
+export function getFeaturedProjects(): PortfolioProject[] {
+  return FEATURED_ORDER.map((slug) =>
+    allProjects.find((project) => project.slug === slug)
+  ).filter(Boolean) as PortfolioProject[];
 }
 
-export function getProjectsByWing(wing: EstateWing): EnrichedProject[] {
-  return allProjects.filter((p) => p.wing === wing);
+export function getFlagshipProject(): PortfolioProject {
+  return allProjects.find((project) => project.flagship) ?? allProjects[0];
 }
 
-export function getProjectsByRegion(region: IslandRegion): EnrichedProject[] {
-  return allProjects.filter((p) => p.region === region);
-}
-
-export function getProjectsByDiscipline(
-  discipline: DisciplineType
-): EnrichedProject[] {
-  return allProjects.filter((p) => p.discipline === discipline);
-}
-
-export function getProjectsByStance(stance: StanceType): EnrichedProject[] {
-  return allProjects.filter((p) => p.stance === stance);
-}
-
-export function getProject(slug: string): EnrichedProject | undefined {
-  return allProjects.find((p) => p.slug === slug);
+export function getProject(slug: string): PortfolioProject | undefined {
+  return allProjects.find((project) => project.slug === slug);
 }
 
 export function getAdjacentProjects(slug: string): {
-  prev: EnrichedProject;
-  next: EnrichedProject;
+  prev: PortfolioProject;
+  next: PortfolioProject;
 } {
-  const idx = allProjects.findIndex((p) => p.slug === slug);
+  const idx = allProjects.findIndex((project) => project.slug === slug);
   const safeIdx = idx === -1 ? 0 : idx;
   const prev =
     allProjects[(safeIdx - 1 + allProjects.length) % allProjects.length];
@@ -379,7 +277,28 @@ export function getAdjacentProjects(slug: string): {
   return { prev, next };
 }
 
-/** Victorian-facing location label */
-export function victorianLocationName(project: EnrichedProject): string {
-  return victorianLocation(project.locationName, project.title);
+export function getProjectsByFilter(filter: FilterId): PortfolioProject[] {
+  if (filter === "all") return allProjects;
+  return allProjects.filter((project) => project.filters.includes(filter));
 }
+
+export const categoryLabels: Record<string, string> = {
+  "ai-agents": "AI agents",
+  observability: "Observability",
+  systems: "Systems",
+  productivity: "Productivity",
+  "social-platform": "Social",
+  "computer-vision": "Vision",
+  "machine-learning": "Machine learning",
+  visualization: "Simulation",
+  edtech: "Learning",
+  gaming: "Games",
+  hackathon: "Hackathon",
+  infrastructure: "Infrastructure",
+  "desktop-app": "Desktop",
+  "web-app": "Web",
+  backend: "Backend",
+  "developer-tools": "Developer tools",
+  portfolio: "Portfolio",
+  "ai-coaching": "AI coaching",
+};

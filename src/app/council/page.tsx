@@ -1,14 +1,5 @@
-"use client";
+import ContactPage from "../contact/page";
 
-import ThemeGate from "@/components/theme/ThemeGate";
-import CorrespondenceView from "@/components/victorian/CorrespondenceView";
-import WarCouncilView from "@/components/tsushima/WarCouncilView";
+export { metadata } from "../contact/page";
 
-export default function CouncilPage() {
-  return (
-    <ThemeGate
-      victorian={<CorrespondenceView />}
-      tsushima={<WarCouncilView />}
-    />
-  );
-}
+export default ContactPage;
